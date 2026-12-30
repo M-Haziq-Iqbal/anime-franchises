@@ -29,7 +29,7 @@ LiveChart's franchise list is the closest match to this idea, but its pages are 
 Open https://m-haziq-iqbal.github.io/anime-franchises/ to build a custom collection without editing files:
 
 1. The page starts with the top 100 franchises ticked. Search, filter by genre, sort, or use the presets (**Top 100**, **Top 250**, **Select shown**, **Clear all**).
-2. Toggle individual franchises on the cards.
+2. Toggle individual franchises with the checkbox on each card, or click a card to open its **titles dialog** and see every installment (title, year, format, IMDb link). The dialog also has an Add/Remove button.
 3. Optionally change the collection title.
 4. Click **Download collection JSON** (or **Copy JSON**).
 5. Import the downloaded `*.aiometadata.json` file into AIOMetadata the same way as the files in `collections/`.

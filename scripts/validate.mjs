@@ -170,6 +170,15 @@ try {
       if (!f.sourceUrl.startsWith(`${BASE_URL}/`)) {
         fail(`picker-data.json sourceUrl does not start with base URL: ${f.title}`);
       }
+      if (!Array.isArray(f.titles) || f.titles.length !== f.itemCount) {
+        fail(`picker-data.json titles count mismatch: ${f.title}`);
+      } else {
+        for (const t of f.titles) {
+          if (!t.title || !/^tt\d+$/.test(t.imdbId || '')) {
+            fail(`picker-data.json invalid title row in ${f.title}: ${JSON.stringify(t)}`);
+          }
+        }
+      }
     }
   }
 } catch (err) {

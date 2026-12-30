@@ -14,7 +14,7 @@
     <div class="wrap header-inner">
       <div>
         <h1>Anime Franchises</h1>
-        <p class="lead">Pick the anime franchises you want in your collection. The download is a ready-to-import AIOMetadata collection file.</p>
+        <p class="lead">Pick the anime franchises you want in your collection. Click any franchise to see its titles, then download a ready-to-import AIOMetadata collection file.</p>
       </div>
       <a class="gh-link" href="https://github.com/M-Haziq-Iqbal/anime-franchises" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
@@ -94,9 +94,38 @@
     </aside>
   </div>
 
+  <dialog id="franchise-dialog" class="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <header class="dialog-head">
+        <div class="dialog-title-wrap">
+          <span class="dialog-kicker">Franchise</span>
+          <h2 id="dialog-title"></h2>
+          <p id="dialog-meta" class="dialog-meta"></p>
+        </div>
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="Close titles dialog">×</button>
+      </header>
+
+      <div class="dialog-body">
+        <div class="dialog-cover-wrap">
+          <img id="dialog-cover" class="dialog-cover" alt="">
+        </div>
+        <div class="dialog-main">
+          <p id="dialog-genres" class="dialog-genres"></p>
+          <h3 class="dialog-list-title">Titles in this franchise <span id="dialog-count" class="dialog-count"></span></h3>
+          <ol id="dialog-titles" class="title-list"></ol>
+        </div>
+      </div>
+
+      <footer class="dialog-foot">
+        <button type="button" class="btn primary" id="dialog-toggle">Add to collection</button>
+        <button type="button" class="btn" id="dialog-done">Done</button>
+      </footer>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="wrap">
-      Franchise grouping from AniList relation data · IMDb mapping from Fribb's anime-lists · <a href="../manifest.json">manifest.json</a>
+      Franchise grouping from AniList relation data · IMDb mapping from Fribb's anime-lists · <a href="manifest.json">manifest.json</a>
     </div>
   </footer>
 

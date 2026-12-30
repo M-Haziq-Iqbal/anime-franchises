@@ -7,6 +7,7 @@ const state = {
   genre: 'all',
   sort: 'popular',
   view: 'all',
+  dialogId: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -149,6 +150,21 @@ function bindEvents() {
 
   $('collection-title').addEventListener('input', () => clearStatus());
 
+  $('dialog-close').addEventListener('click', closeDialog);
+  $('dialog-done').addEventListener('click', closeDialog);
+  $('dialog-toggle').addEventListener('click', () => {
+    if (state.dialogId == null) return;
+    setFranchiseSelected(state.dialogId, !state.selected.has(state.dialogId));
+  });
+  const dialog = $('franchise-dialog');
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) closeDialog();
+  });
+  dialog.addEventListener('close', () => {
+    state.dialogId = null;
+    document.body.classList.remove('dialog-open');
+  });
+
   // Opening or pasting a shared #ids=… URL into an already-open tab.
   window.addEventListener('hashchange', () => {
     if (!state.data) return;
@@ -158,6 +174,7 @@ function bindEvents() {
     clearStatus();
     renderList();
     updateSummary();
+    if (state.dialogId != null) updateDialogToggle();
   });
 }
 
@@ -171,6 +188,7 @@ function afterSelectionChange() {
   updateHash();
   renderList();
   updateSummary();
+  if (state.dialogId != null) updateDialogToggle();
 }
 
 function getFiltered() {
@@ -218,11 +236,37 @@ function renderList() {
     : `Showing ${filtered.length} of ${total} franchises`;
 }
 
+function setFranchiseSelected(id, checked) {
+  if (checked) state.selected.add(id);
+  else state.selected.delete(id);
+
+  const card = document.querySelector(`.card[data-id="${id}"]`);
+  if (card) {
+    card.classList.toggle('selected', checked);
+    const input = card.querySelector('.card-check');
+    if (input) {
+      input.checked = checked;
+      const title = state.byId.get(id)?.title || 'franchise';
+      input.setAttribute('aria-label', `${checked ? 'Remove' : 'Add'} ${title}`);
+    }
+  }
+
+  clearStatus();
+  updateHash();
+  updateSummary();
+  if (state.dialogId === id) updateDialogToggle();
+  if (state.view !== 'all') renderList();
+}
+
 function buildCard(f) {
   const selected = state.selected.has(f.id);
-  const card = document.createElement('label');
+  const card = document.createElement('article');
   card.className = `card${selected ? ' selected' : ''}`;
   card.dataset.id = String(f.id);
+
+  const selectLabel = document.createElement('label');
+  selectLabel.className = 'card-select';
+  selectLabel.title = 'Select franchise';
 
   const input = document.createElement('input');
   input.type = 'checkbox';
@@ -230,20 +274,20 @@ function buildCard(f) {
   input.checked = selected;
   input.setAttribute('aria-label', `${selected ? 'Remove' : 'Add'} ${f.title}`);
   input.addEventListener('change', () => {
-    if (input.checked) state.selected.add(f.id);
-    else state.selected.delete(f.id);
-    card.classList.toggle('selected', input.checked);
-    input.setAttribute('aria-label', `${input.checked ? 'Remove' : 'Add'} ${f.title}`);
-    clearStatus();
-    updateHash();
-    updateSummary();
-    if (state.view !== 'all') renderList();
+    setFranchiseSelected(f.id, input.checked);
   });
+  selectLabel.append(input);
 
   const rank = document.createElement('span');
   rank.className = 'card-rank';
   rank.textContent = `#${f.rank}`;
   rank.title = `Popularity rank #${f.rank}`;
+
+  const open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'card-open';
+  open.setAttribute('aria-label', `View titles in ${f.title}`);
+  open.addEventListener('click', () => openDialog(f.id));
 
   const img = document.createElement('img');
   img.className = 'card-cover';
@@ -254,28 +298,152 @@ function buildCard(f) {
   else img.classList.add('missing');
   img.addEventListener('error', () => img.classList.add('missing'));
 
-  const body = document.createElement('div');
+  const body = document.createElement('span');
   body.className = 'card-body';
 
-  const title = document.createElement('div');
+  const title = document.createElement('span');
   title.className = 'card-title';
   title.textContent = f.title;
   title.title = f.title;
 
-  const meta = document.createElement('div');
+  const meta = document.createElement('span');
   meta.className = 'card-meta';
   const count = Number(f.itemCount) || 0;
   meta.textContent = `${f.year || '—'} · ${count} ${plural(count, 'title', 'titles')}`;
 
-  const tags = document.createElement('div');
+  const tags = document.createElement('span');
   tags.className = 'card-tags';
   const genreList = f.genres || [];
   tags.textContent = genreList.slice(0, 3).join(' · ') || 'Anime';
   if (genreList.length > 0) tags.title = genreList.join(', ');
 
-  body.append(title, meta, tags);
-  card.append(input, rank, img, body);
+  const cta = document.createElement('span');
+  cta.className = 'card-cta';
+  cta.textContent = 'View titles →';
+
+  body.append(title, meta, tags, cta);
+  open.append(img, body);
+  card.append(selectLabel, rank, open);
   return card;
+}
+
+function formatLabel(kind, type) {
+  const key = String(kind || '').toUpperCase();
+  const labels = {
+    TV: 'TV',
+    TV_SHORT: 'TV Short',
+    MOVIE: 'Movie',
+    OVA: 'OVA',
+    ONA: 'ONA',
+    SPECIAL: 'Special',
+    MUSIC: 'Music',
+  };
+  if (labels[key]) return labels[key];
+  if (key) return key.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+  return type === 'movie' ? 'Movie' : 'Series';
+}
+
+function buildTitleItem(entry, index) {
+  const li = document.createElement('li');
+  li.className = 'title-item';
+
+  const num = document.createElement('span');
+  num.className = 'title-num';
+  num.textContent = String(index + 1);
+  num.setAttribute('aria-hidden', 'true');
+
+  const info = document.createElement('div');
+  info.className = 'title-info';
+
+  const imdbUrl = entry.imdbId ? `https://www.imdb.com/title/${entry.imdbId}/` : '';
+
+  const name = document.createElement(imdbUrl ? 'a' : 'span');
+  name.className = 'title-name';
+  name.textContent = entry.title;
+  if (imdbUrl) {
+    name.href = imdbUrl;
+    name.target = '_blank';
+    name.rel = 'noopener';
+    name.title = 'Open on IMDb';
+  }
+
+  const meta = document.createElement('div');
+  meta.className = 'title-meta';
+
+  const year = document.createElement('span');
+  year.textContent = entry.year || '—';
+
+  const badge = document.createElement('span');
+  badge.className = 'format-badge';
+  badge.textContent = formatLabel(entry.kind, entry.type);
+
+  meta.append(year, badge);
+
+  if (imdbUrl) {
+    const imdb = document.createElement('a');
+    imdb.className = 'imdb-link';
+    imdb.href = imdbUrl;
+    imdb.target = '_blank';
+    imdb.rel = 'noopener';
+    imdb.textContent = `${entry.imdbId} ↗`;
+    imdb.title = 'Open on IMDb';
+    meta.append(imdb);
+  }
+
+  info.append(name, meta);
+  li.append(num, info);
+  return li;
+}
+
+function openDialog(id) {
+  const f = state.byId.get(id);
+  if (!f) return;
+
+  state.dialogId = id;
+  $('dialog-title').textContent = f.title;
+  $('dialog-meta').textContent = `${f.year || '—'} · ${f.itemCount} ${plural(Number(f.itemCount) || 0, 'title', 'titles')} · Popularity #${f.rank}`;
+  $('dialog-genres').textContent = (f.genres || []).join(' · ') || 'Anime';
+
+  const cover = $('dialog-cover');
+  cover.classList.remove('missing');
+  if (f.cover) {
+    cover.src = f.cover;
+    cover.alt = `${f.title} cover`;
+  } else {
+    cover.removeAttribute('src');
+    cover.alt = '';
+    cover.classList.add('missing');
+  }
+
+  const titles = Array.isArray(f.titles) ? f.titles : [];
+  $('dialog-count').textContent = `(${titles.length})`;
+  const list = $('dialog-titles');
+  list.replaceChildren();
+  titles.forEach((entry, index) => list.append(buildTitleItem(entry, index)));
+
+  updateDialogToggle();
+
+  const dialog = $('franchise-dialog');
+  if (!dialog.open) {
+    document.body.classList.add('dialog-open');
+    dialog.showModal();
+  }
+  const body = dialog.querySelector('.dialog-body');
+  if (body) body.scrollTop = 0;
+}
+
+function closeDialog() {
+  const dialog = $('franchise-dialog');
+  if (dialog.open) dialog.close();
+}
+
+function updateDialogToggle() {
+  const button = $('dialog-toggle');
+  if (!button || state.dialogId == null) return;
+  const selected = state.selected.has(state.dialogId);
+  button.textContent = selected ? 'Remove from collection' : 'Add to collection';
+  button.classList.toggle('primary', !selected);
+  button.setAttribute('aria-pressed', selected ? 'true' : 'false');
 }
 
 function updateSummary() {

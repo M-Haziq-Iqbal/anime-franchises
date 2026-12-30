@@ -229,6 +229,16 @@ async function main() {
       catalogId: aiometadataId(franchise),
       sourceUrl: catalogUrl(franchise),
       blueprint: blueprint(franchise, genres),
+      titles: franchise.items.map((item) => {
+        const year = ((item.date || item.premiere || '').match(/\b(19|20)\d{2}\b/) || [])[0];
+        return {
+          title: item.title,
+          year: year ? Number(year) : null,
+          kind: item.kind || '',
+          type: item.type || 'series',
+          imdbId: item.imdbId,
+        };
+      }),
     };
   });
   await writeJson(path.join(SITE, 'picker-data.json'), {
