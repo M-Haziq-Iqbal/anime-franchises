@@ -21,7 +21,9 @@ LiveChart's franchise list is the closest match to this idea, but its pages are 
 | `docs/` | The static catalog addon served by GitHub Pages (`manifest.json`, `catalog/anime/…`). |
 | `scripts/` | Reproducible data collection, build, validation, and local-server scripts. |
 
-Franchises need at least two installments with an IMDb ID. Entries with no IMDb mapping in Fribb's list (some OVAs, specials, music videos) are skipped. AniList relations of type `CHARACTER` and `OTHER` are ignored because they tend to join unrelated series through cameos or loose references.
+The current build contains **354 franchises** and **1,308 IMDb-mapped installments** (generated 2026-12-30).
+
+Franchises need at least two installments with an IMDb ID. Entries with no IMDb mapping in Fribb's list (some OVAs, specials, music videos) are skipped. AniList relations of type `CHARACTER`, `OTHER` and `ADAPTATION`/`SOURCE` are ignored. `PARENT`, `SIDE_STORY` and `SPIN_OFF` links are only followed for leaf groups that hang off a single franchise core, so crossover titles such as *Lupin vs. Detective Conan* or *Nisekoimonogatari* do not merge unrelated franchises.
 
 ## Import into AIOMetadata
 
