@@ -1,0 +1,8196 @@
+{
+  "id": "com.anilist.animefranchises",
+  "version": "1.0.0",
+  "name": "Anime Franchises (AniList)",
+  "description": "Anime franchises grouped from AniList relation data, with each franchise as a catalog of its installments. Built for AIOMetadata.",
+  "resources": [
+    "catalog"
+  ],
+  "types": [
+    "anime"
+  ],
+  "idPrefixes": [
+    "tt"
+  ],
+  "catalogs": [
+    {
+      "type": "anime",
+      "id": "franchise-48",
+      "name": ".hack//SIGN",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Mystery",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-4654",
+      "name": "A Certain Magical Index",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Music",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1349",
+      "name": "A.D. Police: To Protect and Serve",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-11759",
+      "name": "Accel World",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1292",
+      "name": "Afro Samurai",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21726",
+      "name": "Aggressive Retsuko",
+      "genres": [
+        "Comedy",
+        "Music",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-15061",
+      "name": "Aikatsu!",
+      "genres": [
+        "Music"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-101",
+      "name": "Air",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Supernatural",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-8676",
+      "name": "Amagami SS",
+      "genres": [
+        "Romance",
+        "Comedy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-131005",
+      "name": "AMAIM Warrior at the Borderline",
+      "genres": [
+        "Fantasy",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-283",
+      "name": "Anne of Green Gables",
+      "genres": [
+        "Drama",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-9989",
+      "name": "Anohana: The Flower We Saw That Day",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Slice of Life",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-111733",
+      "name": "Another World",
+      "genres": [
+        "Sci-Fi",
+        "Drama",
+        "Psychological",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21678",
+      "name": "Ansatsu Kyoushitsu 2: Kagaijugyou-hen",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Supernatural",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-54",
+      "name": "Appleseed (Movie)",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Sci-Fi",
+        "Adventure",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-284",
+      "name": "Area 88 (TV)",
+      "genres": [],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-477",
+      "name": "ARIA The ANIMATION",
+      "genres": [
+        "Fantasy",
+        "Sci-Fi",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-8630",
+      "name": "Aria the Scarlet Ammo",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Adventure",
+        "Ecchi",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-493",
+      "name": "Armitage III: POLY-MATRIX",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Mecha",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2582",
+      "name": "Armored Trooper Votoms",
+      "genres": [
+        "Action",
+        "Drama",
+        "Mecha",
+        "Mystery",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20755",
+      "name": "Assassination Classroom",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Supernatural",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2747",
+      "name": "Astro Boy",
+      "genres": [
+        "Mecha",
+        "Sci-Fi",
+        "Action",
+        "Adventure"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-16498",
+      "name": "Attack on Titan",
+      "genres": [
+        "Action",
+        "Drama",
+        "Fantasy",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-66",
+      "name": "Azumanga Daioh",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-125839",
+      "name": "Backflip!!",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-5081",
+      "name": "Bakemonogatari",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Mystery",
+        "Psychological",
+        "Romance",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-287",
+      "name": "Baki the Grappler",
+      "genres": [
+        "Action",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-87435",
+      "name": "BanG Dream!",
+      "genres": [
+        "Drama",
+        "Music",
+        "Slice of Life",
+        "Comedy",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-101632",
+      "name": "BanG Dream! Girls Band Party!☆PICO",
+      "genres": [
+        "Comedy",
+        "Music",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20722",
+      "name": "Barakamon",
+      "genres": [
+        "Slice of Life",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1824",
+      "name": "Barefoot Gen",
+      "genres": [
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1589",
+      "name": "Bartender",
+      "genres": [
+        "Drama",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-144677",
+      "name": "BASTARD!! -Heavy Metal, Dark Fantasy-",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Ecchi",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-100248",
+      "name": "Batman Ninja",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-33",
+      "name": "Berserk",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy",
+        "Horror",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-288",
+      "name": "Beyblade",
+      "genres": [
+        "Sports",
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-3974",
+      "name": "Birdy the Mighty: Decode",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-4898",
+      "name": "Black Butler",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Fantasy",
+        "Mystery",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-97940",
+      "name": "Black Clover",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1373",
+      "name": "Black Jack Specials: Inochi wo Meguru Yottsu no Kiseki",
+      "genres": [
+        "Drama",
+        "Action",
+        "Adventure",
+        "Mystery",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-11285",
+      "name": "Black Rock Shooter",
+      "genres": [
+        "Action",
+        "Drama",
+        "Slice of Life",
+        "Fantasy",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-4151",
+      "name": "Blade of the Immortal",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1055",
+      "name": "BLAME! Ver.0.11",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Drama",
+        "Horror",
+        "Mecha",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-269",
+      "name": "Bleach",
+      "genres": [
+        "Action",
+        "Supernatural",
+        "Adventure",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-10490",
+      "name": "Blood-C",
+      "genres": [
+        "Action",
+        "Horror",
+        "Supernatural",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-150",
+      "name": "Blood+",
+      "genres": [
+        "Horror",
+        "Supernatural",
+        "Action",
+        "Drama",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-9919",
+      "name": "Blue Exorcist",
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-58",
+      "name": "Blue Gender",
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Horror",
+        "Mecha",
+        "Psychological",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-7193",
+      "name": "Blue Literature Series",
+      "genres": [
+        "Action",
+        "Drama",
+        "Psychological",
+        "Romance",
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-137822",
+      "name": "BLUE LOCK",
+      "genres": [
+        "Action",
+        "Drama",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-130003",
+      "name": "BOCCHI THE ROCK!",
+      "genres": [
+        "Comedy",
+        "Music",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21728",
+      "name": "Brotherhood Final Fantasy XV",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Drama",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-568",
+      "name": "Bubblegum Crisis TOKYO 2040",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-6408",
+      "name": "Bungaku Shoujo",
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Psychological",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21311",
+      "name": "Bungo Stray Dogs",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Mystery",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-116673",
+      "name": "BURN THE WITCH",
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-109",
+      "name": "Burst Angel",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2800",
+      "name": "Candy Candy",
+      "genres": [
+        "Drama",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1000",
+      "name": "Captain Harlock Space Pirate",
+      "genres": [
+        "Drama",
+        "Sci-Fi",
+        "Adventure",
+        "Mecha",
+        "Action"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2116",
+      "name": "Captain Tsubasa",
+      "genres": [
+        "Action",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-232",
+      "name": "Cardcaptor Sakura",
+      "genres": [
+        "Fantasy",
+        "Mahou Shoujo",
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2043",
+      "name": "Cat's Eye",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Mystery",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-3087",
+      "name": "Cencoroll",
+      "genres": [
+        "Action",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-127230",
+      "name": "Chainsaw Man",
+      "genres": [
+        "Action",
+        "Drama",
+        "Horror",
+        "Supernatural",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-4975",
+      "name": "ChäoS;HEAd",
+      "genres": [
+        "Mystery",
+        "Psychological",
+        "Sci-Fi",
+        "Supernatural",
+        "Horror"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1470",
+      "name": "City Hunter",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2167",
+      "name": "Clannad",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Comedy",
+        "Fantasy",
+        "Slice of Life",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1575",
+      "name": "Code Geass: Lelouch of the Rebellion",
+      "genres": [
+        "Action",
+        "Drama",
+        "Mecha",
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1",
+      "name": "Cowboy Bebop",
+      "genres": [
+        "Action",
+        "Drama",
+        "Sci-Fi",
+        "Adventure",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1661",
+      "name": "Cutie Honey",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Ecchi",
+        "Mahou Shoujo",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-8394",
+      "name": "Cyborg 009",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1482",
+      "name": "D.Gray-man",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21509",
+      "name": "Danganronpa 3: The End of Hope’s Peak High School - Future Arc",
+      "genres": [
+        "Action",
+        "Psychological",
+        "Sci-Fi",
+        "Mystery",
+        "Thriller",
+        "Horror"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-16592",
+      "name": "Danganronpa: The Animation",
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Psychological",
+        "Sci-Fi",
+        "Thriller",
+        "Action",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-15583",
+      "name": "Date A Live",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Ecchi",
+        "Fantasy",
+        "Mecha",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-177697",
+      "name": "DEAD DEAD DEMONS DEDEDEDE DESTRUCTION",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-101922",
+      "name": "Demon Slayer: Kimetsu no Yaiba",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy",
+        "Supernatural",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-235",
+      "name": "Detective Conan",
+      "genres": [
+        "Mystery",
+        "Adventure",
+        "Action",
+        "Comedy",
+        "Drama",
+        "Music",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2252",
+      "name": "Devilman",
+      "genres": [
+        "Action",
+        "Horror",
+        "Supernatural",
+        "Drama",
+        "Fantasy",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-293",
+      "name": "Di Gi Charat",
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-859",
+      "name": "Digimon Data Squad",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Fantasy",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1132",
+      "name": "Digimon Frontier",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-874",
+      "name": "Digimon Tamers",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi",
+        "Comedy",
+        "Drama",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-552",
+      "name": "Digimon: Digital Monsters",
+      "genres": [
+        "Sci-Fi",
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Drama",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-424",
+      "name": "Dirty Pair",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Ecchi",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-501",
+      "name": "Doraemon",
+      "genres": [
+        "Comedy",
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-5760",
+      "name": "Dororo",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Supernatural",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-223",
+      "name": "Dragon Ball",
+      "genres": [
+        "Adventure",
+        "Action",
+        "Sci-Fi",
+        "Comedy",
+        "Fantasy",
+        "Supernatural",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2229",
+      "name": "Dragon Quest: Dai no Daibouken",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-5630",
+      "name": "Eden of the East",
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Romance",
+        "Action",
+        "Comedy",
+        "Psychological",
+        "Sci-Fi",
+        "Slice of Life",
+        "Thriller"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-237",
+      "name": "Eureka Seven",
+      "genres": [
+        "Adventure",
+        "Mecha",
+        "Romance",
+        "Sci-Fi",
+        "Action",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-379",
+      "name": "Excel Saga",
+      "genres": [
+        "Comedy",
+        "Sci-Fi",
+        "Ecchi",
+        "Mahou Shoujo"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-75",
+      "name": "Fafner",
+      "genres": [
+        "Drama",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-6702",
+      "name": "Fairy Tail",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Fantasy",
+        "Adventure"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-123494",
+      "name": "Farewell, My Dear Cramer",
+      "genres": [
+        "Drama",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20467",
+      "name": "Fate/kaleid liner Prisma☆Illya 2wei!",
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Drama",
+        "Mahou Shoujo",
+        "Comedy",
+        "Ecchi",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-356",
+      "name": "Fate/stay night",
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Supernatural",
+        "Drama",
+        "Adventure",
+        "Psychological",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-166617",
+      "name": "Fate/strange Fake",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Mystery",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-317",
+      "name": "Final Fantasy VII: Advent Children",
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Sci-Fi",
+        "Adventure",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-158791",
+      "name": "Firefighter Daigo: Rescuer in Orange",
+      "genres": [
+        "Action",
+        "Drama",
+        "Thriller"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-967",
+      "name": "Fist of the North Star",
+      "genres": [
+        "Action",
+        "Drama",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1299",
+      "name": "FLAG",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Mecha"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-100401",
+      "name": "Forest of Piano",
+      "genres": [
+        "Drama",
+        "Music",
+        "Adventure",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-97874",
+      "name": "Frame Arms Girl",
+      "genres": [
+        "Action",
+        "Ecchi",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-18507",
+      "name": "Free! -Iwatobi Swim Club-",
+      "genres": [
+        "Comedy",
+        "Slice of Life",
+        "Sports",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-120",
+      "name": "Fruits Basket",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Comedy",
+        "Slice of Life",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-121",
+      "name": "Fullmetal Alchemist",
+      "genres": [
+        "Action",
+        "Drama",
+        "Fantasy",
+        "Adventure",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-302",
+      "name": "Future Boy Conan",
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-131912",
+      "name": "Fuuto PI",
+      "genres": [
+        "Action",
+        "Drama",
+        "Mystery",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-384",
+      "name": "Gantz",
+      "genres": [
+        "Action",
+        "Drama",
+        "Ecchi",
+        "Horror",
+        "Psychological",
+        "Sci-Fi",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-5688",
+      "name": "Gegege no Kitarou (1968)",
+      "genres": [
+        "Comedy",
+        "Horror",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-3508",
+      "name": "Genius Party",
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Mecha",
+        "Music",
+        "Psychological",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-3579",
+      "name": "Getter Robo",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Horror",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-467",
+      "name": "Ghost in the Shell: Stand Alone Complex",
+      "genres": [
+        "Sci-Fi",
+        "Action",
+        "Psychological",
+        "Mecha",
+        "Mystery",
+        "Ecchi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-918",
+      "name": "Gintama",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Sci-Fi",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-14131",
+      "name": "Girls und Panzer",
+      "genres": [
+        "Action",
+        "Sports",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-108430",
+      "name": "given",
+      "genres": [
+        "Drama",
+        "Music",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-506",
+      "name": "Glass Mask",
+      "genres": [
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-101165",
+      "name": "GOBLIN SLAYER",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-4039",
+      "name": "Golgo 13 (TV)",
+      "genres": [
+        "Action",
+        "Drama",
+        "Adventure",
+        "Thriller"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21361",
+      "name": "Granblue Fantasy: The Animation",
+      "genres": [
+        "Adventure",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-110349",
+      "name": "Great Pretender",
+      "genres": [
+        "Action",
+        "Drama",
+        "Thriller",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-101036",
+      "name": "Gundam Build Divers",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2001",
+      "name": "Gurren Lagann",
+      "genres": [
+        "Action",
+        "Drama",
+        "Mecha",
+        "Romance",
+        "Sci-Fi",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-508",
+      "name": "Hamtaro",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-9289",
+      "name": "Hanasaku Iroha ~Blossoms for Tomorrow~",
+      "genres": [
+        "Drama",
+        "Slice of Life",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21731",
+      "name": "Hand Shakers",
+      "genres": [
+        "Action",
+        "Music"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2026",
+      "name": "Hayate the Combat Butler",
+      "genres": [
+        "Comedy",
+        "Action",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-5958",
+      "name": "Heaven's Lost Property",
+      "genres": [
+        "Comedy",
+        "Ecchi",
+        "Romance",
+        "Sci-Fi",
+        "Supernatural",
+        "Drama",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-270",
+      "name": "Hellsing",
+      "genres": [
+        "Action",
+        "Horror",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-124080",
+      "name": "Horimiya",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-4044",
+      "name": "Humanoid Monster Bem",
+      "genres": [
+        "Action",
+        "Horror",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-136",
+      "name": "Hunter x Hunter",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1694",
+      "name": "IDOLM@STER: XENOGLOSSIA",
+      "genres": [
+        "Music",
+        "Comedy",
+        "Slice of Life",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-5231",
+      "name": "Inazuma Eleven",
+      "genres": [
+        "Sports",
+        "Supernatural",
+        "Drama",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-185",
+      "name": "Initial D 1st Stage",
+      "genres": [
+        "Sports",
+        "Action",
+        "Drama",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-940",
+      "name": "Inukami!",
+      "genres": [
+        "Comedy",
+        "Ecchi",
+        "Romance",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-249",
+      "name": "InuYasha",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Action",
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20920",
+      "name": "Is It Wrong to Try to Pick Up Girls in a Dungeon?",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20517",
+      "name": "Is the Order a Rabbit?",
+      "genres": [
+        "Slice of Life",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-104454",
+      "name": "Isekai Quartet",
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2012",
+      "name": "Jigoku Sensei Nube",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Horror",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-14719",
+      "name": "JoJo's Bizarre Adventure (TV)",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Horror",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-113415",
+      "name": "JUJUTSU KAISEN",
+      "genres": [
+        "Action",
+        "Supernatural",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-99940",
+      "name": "Junji Ito Collection",
+      "genres": [
+        "Drama",
+        "Horror",
+        "Mystery",
+        "Psychological",
+        "Supernatural",
+        "Thriller"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-14467",
+      "name": "K",
+      "genres": [
+        "Action",
+        "Supernatural",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-5680",
+      "name": "K-ON!",
+      "genres": [
+        "Comedy",
+        "Music",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21196",
+      "name": "Kabaneri of the Iron Fortress",
+      "genres": [
+        "Action",
+        "Drama",
+        "Fantasy",
+        "Horror",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-193617",
+      "name": "Kaguya-hime",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-101921",
+      "name": "Kaguya-sama: Love is War",
+      "genres": [
+        "Comedy",
+        "Psychological",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-153288",
+      "name": "Kaiju No. 8",
+      "genres": [
+        "Action",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-144144",
+      "name": "Kaina of the Great Snow Sea",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-113311",
+      "name": "Kakushigoto",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-427",
+      "name": "Kaleido Star",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Sports",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20553",
+      "name": "KanColle",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-144",
+      "name": "Kanon",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Slice of Life",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-98747",
+      "name": "Katana Maidens ~ Toji No Miko",
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-274",
+      "name": "Kiddy Grade",
+      "genres": [
+        "Action",
+        "Ecchi",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1087",
+      "name": "Kimagure Orange Road",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama",
+        "Fantasy",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-16732",
+      "name": "KINMOZA!",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-486",
+      "name": "Kino's Journey",
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Fantasy",
+        "Slice of Life",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-19775",
+      "name": "Knights of Sidonia",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Sci-Fi",
+        "Drama",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21202",
+      "name": "KONOSUBA -God's blessing on this wonderful world!",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Ecchi",
+        "Fantasy",
+        "Action",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-11771",
+      "name": "Kuroko's Basketball",
+      "genres": [
+        "Comedy",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-338",
+      "name": "Lady Oscar: The Rose of Versailles",
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-98444",
+      "name": "Laid-Back Camp",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-97",
+      "name": "Last Exile",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20628",
+      "name": "Legend of the Galactic Heroes: Die Neue These",
+      "genres": [
+        "Sci-Fi",
+        "Action",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2335",
+      "name": "Legendary Brave Swordsman Yaiba",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-13655",
+      "name": "Little Busters!",
+      "genres": [
+        "Drama",
+        "Supernatural",
+        "Comedy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21858",
+      "name": "Little Witch Academia (TV)",
+      "genres": [
+        "Comedy",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-15051",
+      "name": "Love Live! School Idol Project",
+      "genres": [
+        "Music",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-14741",
+      "name": "Love, Chunibyo & Other Delusions",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1412",
+      "name": "Lupin the 3rd",
+      "genres": [
+        "Adventure",
+        "Action",
+        "Comedy",
+        "Drama",
+        "Mystery",
+        "Ecchi",
+        "Psychological",
+        "Thriller"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-18429",
+      "name": "Lupin the 3rd Vs Detective Conan: The Movie",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1088",
+      "name": "Macross",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Sci-Fi",
+        "Music",
+        "Romance",
+        "Drama",
+        "Adventure",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-97986",
+      "name": "Made in Abyss",
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Fantasy",
+        "Horror",
+        "Mystery",
+        "Sci-Fi",
+        "Action",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-14513",
+      "name": "Magi: The Labyrinth of Magic",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20790",
+      "name": "Magic Kaito 1412",
+      "genres": [
+        "Adventure",
+        "Action",
+        "Comedy",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-435",
+      "name": "Magic Knight Rayearth",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Mahou Shoujo",
+        "Mecha",
+        "Action",
+        "Comedy",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-331",
+      "name": "Magical Circle Guru Guru",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-76",
+      "name": "Magical Girl Lyrical Nanoha",
+      "genres": [
+        "Action",
+        "Drama",
+        "Mahou Shoujo",
+        "Sci-Fi",
+        "Comedy",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21340",
+      "name": "Magical Girl Raising Project",
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Mahou Shoujo",
+        "Thriller",
+        "Horror",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1453",
+      "name": "Maison Ikkoku",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-627",
+      "name": "Major S1",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-218",
+      "name": "Martian Successor Nadesico",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Mecha",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1710",
+      "name": "MegaMan NT Warrior",
+      "genres": [],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-189069",
+      "name": "Milky☆Subway: The Galactic Limited Express",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21776",
+      "name": "Miss Kobayashi's Dragon Maid",
+      "genres": [
+        "Fantasy",
+        "Slice of Life",
+        "Action",
+        "Comedy",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-103555",
+      "name": "MIX",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance",
+        "Slice of Life",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-80",
+      "name": "Mobile Suit Gundam",
+      "genres": [
+        "Mecha",
+        "Sci-Fi",
+        "Drama",
+        "Action",
+        "Adventure",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2581",
+      "name": "Mobile Suit Gundam 00",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Sci-Fi",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-93",
+      "name": "Mobile Suit Gundam Seed",
+      "genres": [
+        "Action",
+        "Drama",
+        "Mecha",
+        "Sci-Fi",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21458",
+      "name": "Mobile Suit Gundam Thunderbolt",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Sci-Fi",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-90",
+      "name": "Mobile Suit Gundam Wing",
+      "genres": [
+        "Action",
+        "Drama",
+        "Mecha",
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-8234",
+      "name": "Moomin",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Fantasy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-457",
+      "name": "MUSHI-SHI",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Mystery",
+        "Psychological",
+        "Slice of Life",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-11021",
+      "name": "Muv-Luv Alternative: Total Eclipse",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Sci-Fi",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21459",
+      "name": "My Hero Academia",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Fantasy",
+        "Music",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-523",
+      "name": "My Neighbor Totoro",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Slice of Life",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-104647",
+      "name": "My Next Life as a Villainess: All Routes Lead to Doom!",
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-98",
+      "name": "My-HiME",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Fantasy",
+        "Action",
+        "Mahou Shoujo",
+        "Mecha",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1251",
+      "name": "Nadia: The Secret of Blue Water",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20",
+      "name": "Naruto",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy",
+        "Supernatural",
+        "Drama",
+        "Mystery",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-4081",
+      "name": "Natsume's Book of Friends Season 1",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Slice of Life",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-157",
+      "name": "Negima!",
+      "genres": [
+        "Fantasy",
+        "Comedy",
+        "Ecchi",
+        "Romance",
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1062",
+      "name": "Nekojiru Gekijou Jirujiru ORIGINAL",
+      "genres": [
+        "Comedy",
+        "Horror",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-4810",
+      "name": "Neo Human Casshan",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Psychological",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-30",
+      "name": "Neon Genesis Evangelion",
+      "genres": [
+        "Drama",
+        "Mecha",
+        "Psychological",
+        "Sci-Fi",
+        "Action",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1243",
+      "name": "NIGHT HEAD GENESIS",
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Psychological",
+        "Sci-Fi",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-618",
+      "name": "Ninja Scroll: The Series",
+      "genres": [
+        "Adventure",
+        "Horror",
+        "Action",
+        "Fantasy",
+        "Romance",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-19815",
+      "name": "No Game, No Life",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Action",
+        "Comedy",
+        "Drama",
+        "Ecchi",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-116005",
+      "name": "Noblesse",
+      "genres": [
+        "Action",
+        "Supernatural",
+        "Adventure"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2828",
+      "name": "Nobody's Boy Remi",
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-17549",
+      "name": "Non Non Biyori",
+      "genres": [
+        "Slice of Life",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21440",
+      "name": "Nurse Witch KOMUGI R",
+      "genres": [
+        "Comedy",
+        "Mahou Shoujo",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-128547",
+      "name": "ODDTAXI",
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Psychological",
+        "Thriller"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-50",
+      "name": "Oh! My Goddess (TV)",
+      "genres": [
+        "Romance",
+        "Supernatural",
+        "Comedy",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21",
+      "name": "ONE PIECE",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Fantasy",
+        "Action",
+        "Drama",
+        "Music"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1017",
+      "name": "Orphen",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-9883",
+      "name": "Osomatsu-kun (1988)",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-98977",
+      "name": "Our love has always been 10 centimeters apart.",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-400",
+      "name": "Outlaw Star",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20832",
+      "name": "Overlord",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-324",
+      "name": "Patlabor the Mobile Police",
+      "genres": [
+        "Mecha",
+        "Sci-Fi",
+        "Drama",
+        "Comedy",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-10721",
+      "name": "Penguindrum",
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Psychological",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-10588",
+      "name": "Persona 4 the Animation",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Mystery",
+        "Sci-Fi",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21264",
+      "name": "Phantasy Star Online 2 The Animation",
+      "genres": [
+        "Action",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-5682",
+      "name": "Phantom: Requiem for the Phantom",
+      "genres": [
+        "Action",
+        "Drama",
+        "Thriller"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21732",
+      "name": "Planetarian",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-527",
+      "name": "Pokémon",
+      "genres": [
+        "Fantasy",
+        "Adventure",
+        "Action",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Slice of Life",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-603",
+      "name": "Precure",
+      "genres": [
+        "Fantasy",
+        "Mahou Shoujo",
+        "Action",
+        "Comedy",
+        "Adventure",
+        "Drama",
+        "Slice of Life",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-10257",
+      "name": "Pretty Rhythm: Aurora Dream",
+      "genres": [
+        "Comedy",
+        "Music",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-212",
+      "name": "Project A-ko",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-13601",
+      "name": "PSYCHO-PASS",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Psychological",
+        "Thriller"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-9756",
+      "name": "Puella Magi Madoka Magica",
+      "genres": [
+        "Action",
+        "Drama",
+        "Fantasy",
+        "Mahou Shoujo",
+        "Psychological",
+        "Thriller",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-165",
+      "name": "RahXephon",
+      "genres": [
+        "Drama",
+        "Mecha",
+        "Music",
+        "Mystery",
+        "Psychological",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-113717",
+      "name": "Ranking of Kings",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-210",
+      "name": "Ranma ½",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Ecchi",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-101291",
+      "name": "Rascal Does Not Dream of Bunny Girl Senpai",
+      "genres": [
+        "Drama",
+        "Psychological",
+        "Supernatural",
+        "Romance",
+        "Comedy",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-3446",
+      "name": "Resident Evil: Degeneration",
+      "genres": [
+        "Action",
+        "Horror",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-440",
+      "name": "Revolutionary Girl Utena",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Mystery",
+        "Psychological",
+        "Romance",
+        "Action"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-98658",
+      "name": "Revue Starlight",
+      "genres": [
+        "Action",
+        "Drama",
+        "Music",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1034",
+      "name": "Royal Space Force: The Wings of Honnêamise",
+      "genres": [
+        "Action",
+        "Drama",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-64",
+      "name": "Rozen Maiden",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-45",
+      "name": "Rurouni Kenshin",
+      "genres": [
+        "Action",
+        "Drama",
+        "Romance",
+        "Adventure",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-573",
+      "name": "Saber Marionette J",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Mecha"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-10156",
+      "name": "Sacred Seven",
+      "genres": [
+        "Action",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21613",
+      "name": "Saga of Tanya the Evil",
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-530",
+      "name": "Sailor Moon",
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Mahou Shoujo",
+        "Romance",
+        "Drama",
+        "Adventure",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1254",
+      "name": "Saint Seiya: Knights of the Zodiac",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-15771",
+      "name": "Saint☆Onii-san",
+      "genres": [
+        "Comedy",
+        "Slice of Life",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-561",
+      "name": "Sakura Wars",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Mecha",
+        "Sci-Fi",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-111500",
+      "name": "Sakura Wars the Animation",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Mecha",
+        "Sci-Fi",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-175642",
+      "name": "Sand Land: The Series",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-126288",
+      "name": "Sasaki and Miyano",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-8675",
+      "name": "Seitokai Yakuindomo",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20615",
+      "name": "selector infected WIXOSS",
+      "genres": [
+        "Drama",
+        "Psychological",
+        "Thriller"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-5355",
+      "name": "Sengoku Basara: Samurai Kings",
+      "genres": [
+        "Action",
+        "Drama",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-163133",
+      "name": "Senpai is an Otokonoko",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-516",
+      "name": "Sgt. Frog",
+      "genres": [
+        "Comedy",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-355",
+      "name": "Shakugan no Shana",
+      "genres": [
+        "Action",
+        "Drama",
+        "Fantasy",
+        "Romance",
+        "Supernatural",
+        "Adventure",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-154",
+      "name": "Shaman King",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Supernatural",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21577",
+      "name": "She and Her Cat -Everything Flows-",
+      "genres": [
+        "Slice of Life",
+        "Drama",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-123752",
+      "name": "Shenmue the Animation",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-966",
+      "name": "Shin Chan",
+      "genres": [
+        "Comedy",
+        "Ecchi",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-136303",
+      "name": "Shin Ikki Tousen",
+      "genres": [
+        "Action",
+        "Ecchi",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20812",
+      "name": "SHIROBAKO",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20843",
+      "name": "Show By Rock!!",
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Music"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-79",
+      "name": "SHUFFLE!",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Ecchi",
+        "Fantasy",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-170",
+      "name": "Slam Dunk",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Slice of Life",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-5702",
+      "name": "Sora wo Miageru Shoujo no Hitomi ni Utsuru Sekai",
+      "genres": [
+        "Adventure",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-174596",
+      "name": "Sorairo Utility (TV)",
+      "genres": [
+        "Slice of Life",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20912",
+      "name": "Sound! Euphonium",
+      "genres": [
+        "Drama",
+        "Music",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2451",
+      "name": "Space Adventure Cobra",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-12431",
+      "name": "Space Brothers",
+      "genres": [
+        "Comedy",
+        "Sci-Fi",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-930",
+      "name": "Space Runaway Ideon",
+      "genres": [
+        "Drama",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2966",
+      "name": "Spice and Wolf",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-108353",
+      "name": "SPRIGGAN (ONA)",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-140960",
+      "name": "SPY x FAMILY",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Slice of Life",
+        "Supernatural",
+        "Adventure"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-99424",
+      "name": "SSSS.GRIDMAN",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Sci-Fi",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1650",
+      "name": "Star Blazers: The Quest for Iscandar",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-138060",
+      "name": "Star Wars: Visions",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-9253",
+      "name": "Steins;Gate",
+      "genres": [
+        "Drama",
+        "Sci-Fi",
+        "Thriller",
+        "Psychological",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-876",
+      "name": "Street Fighter II V",
+      "genres": [
+        "Action"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-3667",
+      "name": "Strike Witches",
+      "genres": [
+        "Action",
+        "Ecchi",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-390",
+      "name": "Suzuka",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Ecchi",
+        "Music",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-11757",
+      "name": "Sword Art Online",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-16417",
+      "name": "Tamako Market",
+      "genres": [
+        "Slice of Life",
+        "Comedy",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-99468",
+      "name": "Teasing Master Takagi-san",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-696",
+      "name": "Tenchi Muyo! Tenchi Universe",
+      "genres": [
+        "Comedy",
+        "Action",
+        "Ecchi",
+        "Fantasy",
+        "Mecha",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-174",
+      "name": "Tenjho Tenge",
+      "genres": [
+        "Action",
+        "Drama",
+        "Ecchi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-101280",
+      "name": "That Time I Got Reincarnated as a Slime",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-98436",
+      "name": "The Ancient Magus' Bride",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Supernatural",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-161645",
+      "name": "The Apothecary Diaries",
+      "genres": [
+        "Drama",
+        "Mystery"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-153152",
+      "name": "The Dangers in My Heart",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-17729",
+      "name": "The Fruit of Grisaia",
+      "genres": [
+        "Action",
+        "Drama",
+        "Ecchi",
+        "Psychological",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-108354",
+      "name": "The Girl From the Other Side: Siúil, a Rún",
+      "genres": [
+        "Fantasy",
+        "Mystery",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20935",
+      "name": "The Heroic Legend of Arslan",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20458",
+      "name": "The Irregular at Magic High School",
+      "genres": [
+        "Sci-Fi",
+        "Supernatural",
+        "Action",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-107880",
+      "name": "The Island of Giant Insects Movie",
+      "genres": [
+        "Action",
+        "Drama",
+        "Ecchi",
+        "Horror",
+        "Mystery",
+        "Thriller"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-849",
+      "name": "The Melancholy of Haruhi Suzumiya",
+      "genres": [
+        "Mystery",
+        "Sci-Fi",
+        "Supernatural",
+        "Comedy",
+        "Drama",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-22",
+      "name": "The Prince of Tennis",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-11371",
+      "name": "The Prince of Tennis II",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-103572",
+      "name": "The Quintessential Quintuplets",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Slice of Life",
+        "Comedy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20789",
+      "name": "The Seven Deadly Sins",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Comedy",
+        "Ecchi",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-534",
+      "name": "The Slayers",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-7785",
+      "name": "The Tatami Galaxy",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Mystery",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20678",
+      "name": "The Testament of Sister New Devil",
+      "genres": [
+        "Action",
+        "Ecchi",
+        "Fantasy",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-184591",
+      "name": "There's No Freaking Way I'll Be Your Lover! Unless…",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-12321",
+      "name": "Thermae Romae",
+      "genres": [
+        "Comedy",
+        "Slice of Life",
+        "Adventure"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-3167",
+      "name": "Time of Eve",
+      "genres": [
+        "Sci-Fi",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-472",
+      "name": "To Heart",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-687",
+      "name": "Tokyo Mew Mew",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Fantasy",
+        "Mahou Shoujo",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2402",
+      "name": "Tomorrow's Joe",
+      "genres": [
+        "Action",
+        "Drama",
+        "Slice of Life",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-10033",
+      "name": "Toriko",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1065",
+      "name": "Touch",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Slice of Life",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-2158",
+      "name": "Toward the Terra (TV)",
+      "genres": [
+        "Action",
+        "Drama",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-6",
+      "name": "Trigun",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Comedy",
+        "Drama",
+        "Adventure"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20631",
+      "name": "TRINITY SEVEN",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Ecchi",
+        "Fantasy",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-177",
+      "name": "Tsubasa RESERVoir CHRoNiCLE",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-100402",
+      "name": "Tsurune",
+      "genres": [
+        "Drama",
+        "Slice of Life",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-95",
+      "name": "Turn A Gundam",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-148370",
+      "name": "Umamusume: Pretty Derby - Road to the Top",
+      "genres": [
+        "Drama",
+        "Slice of Life",
+        "Sports",
+        "Psychological"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-10798",
+      "name": "UN-GO",
+      "genres": [
+        "Mystery",
+        "Supernatural",
+        "Drama",
+        "Psychological",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-1293",
+      "name": "Urusei Yatsura",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Sci-Fi",
+        "Drama",
+        "Slice of Life",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21038",
+      "name": "Ushio and Tora (TV)",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-10321",
+      "name": "Uta no Prince Sama",
+      "genres": [
+        "Comedy",
+        "Music",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-732",
+      "name": "VAMPIRE HUNTER D",
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Horror",
+        "Sci-Fi",
+        "Adventure",
+        "Drama",
+        "Romance",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-21827",
+      "name": "Violet Evergarden",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-182",
+      "name": "Vision of Escaflowne",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Mecha",
+        "Romance",
+        "Drama",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-6956",
+      "name": "Wagnaria!!",
+      "genres": [
+        "Comedy",
+        "Slice of Life",
+        "Romance"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-101277",
+      "name": "Wakaokami wa Shougakusei!",
+      "genres": [
+        "Drama",
+        "Slice of Life",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-19023",
+      "name": "Wake Up, Girls!",
+      "genres": [
+        "Music",
+        "Slice of Life",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-102680",
+      "name": "WATATEN!: an Angel Flew Down to Me",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-934",
+      "name": "When They Cry",
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Psychological",
+        "Supernatural",
+        "Thriller",
+        "Drama"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-156",
+      "name": "X (TV)",
+      "genres": [
+        "Action",
+        "Drama",
+        "Fantasy",
+        "Horror",
+        "Romance",
+        "Sci-Fi",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-861",
+      "name": "xxxHOLiC",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Horror",
+        "Mystery",
+        "Psychological",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-141774",
+      "name": "Ya Boy Kongming!",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Music",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-691",
+      "name": "YAWARA! a fashionable judo girl!",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-19157",
+      "name": "Yo-kai Watch",
+      "genres": [
+        "Comedy",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-151513",
+      "name": "YOHANE THE PARHELION -SUNSHINE in the MIRROR-",
+      "genres": [
+        "Fantasy",
+        "Music",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-98511",
+      "name": "Your Light: Kase-san and Morning Glories",
+      "genres": [
+        "Romance",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-18179",
+      "name": "Yowamushi Pedal",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Sports"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-4548",
+      "name": "Yozakura Quartet",
+      "genres": [
+        "Action",
+        "Supernatural",
+        "Comedy",
+        "Ecchi",
+        "Fantasy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-392",
+      "name": "Yu Yu Hakusho: Ghostfiles",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Adventure",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-550",
+      "name": "Yu☆Gi☆Oh!",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Comedy",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-10495",
+      "name": "YuruYuri",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-3325",
+      "name": "Yuusha Exkaiser",
+      "genres": [
+        "Adventure",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-20486",
+      "name": "Z/X IGNITION",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-250",
+      "name": "Zatch Bell!",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-878",
+      "name": "Zegapain",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Romance",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-763",
+      "name": "Zoids",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    },
+    {
+      "type": "anime",
+      "id": "franchise-103871",
+      "name": "ZOMBIE LAND SAGA",
+      "genres": [
+        "Comedy",
+        "Music",
+        "Supernatural"
+      ],
+      "extra": [
+        {
+          "name": "genre",
+          "options": [
+            "None"
+          ],
+          "isRequired": false
+        },
+        {
+          "name": "skip"
+        }
+      ]
+    }
+  ],
+  "behaviorHints": {
+    "configurable": false
+  }
+}

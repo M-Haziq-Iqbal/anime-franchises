@@ -1,0 +1,74 @@
+# Anime Franchises for AIOMetadata
+
+An importable **AIOMetadata collection** plus a static Stremio-compatible catalog addon. Each franchise becomes a folder tile; opening a folder shows that franchise's installments, in release order, as normal IMDb-backed titles that AIOMetadata resolves to its configured metadata providers.
+
+- **Collection files:** [`collections/`](collections/)
+- **Static addon (GitHub Pages):** `https://m-haziq-iqbal.github.io/anime-franchises/manifest.json`
+- **Data source:** AniList's public relation graph (top 5,000 popular anime plus everything related to them), mapped to IMDb through [Fribb's anime-lists](https://github.com/Fribb/anime-lists).
+
+## Why AniList instead of LiveChart?
+
+LiveChart's franchise list is the closest match to this idea, but its pages are behind a Cloudflare rate limit: after roughly 30 franchise page fetches it started answering `429`, even from a real browser session. chiaki.site's Watch Order groups were the next candidate, but its Watch Order pages have a per-IP daily quota, which was reached during testing. AniList's public GraphQL API has a documented rate limit (30 requests/minute) and exposes anime-to-anime relations, so the franchise groups here are built from that relation graph instead. The result is the same browsing model: one folder per franchise, every installment inside.
+
+## What is included
+
+| File | What it is |
+| --- | --- |
+| `anime-franchises-top-100.aiometadata.json` | Collection `Anime Franchises` with the 100 most popular franchises (by summed AniList popularity). Best first import. |
+| `anime-franchises-top-250.aiometadata.json` | Same, top 250. |
+| `anime-franchises-a-z.aiometadata.json` | Nine smaller collections split by title (`A–C`, `D–F`, … `#`) covering every franchise. Best for a complete install without one huge folder list. |
+| `anime-franchises-all.aiometadata.json` | One `Anime Franchises · Complete` collection containing every franchise. Large; slower in the builder and client. |
+| `docs/` | The static catalog addon served by GitHub Pages (`manifest.json`, `catalog/anime/…`). |
+| `scripts/` | Reproducible data collection, build, validation, and local-server scripts. |
+
+Franchises need at least two installments with an IMDb ID. Entries with no IMDb mapping in Fribb's list (some OVAs, specials, music videos) are skipped. AniList relations of type `CHARACTER` and `OTHER` are ignored because they tend to join unrelated series through cameos or loose references.
+
+## Import into AIOMetadata
+
+> Hosting note: AIOMetadata fetches each catalog from the `sourceUrl` embedded in the collection file. The published files point at `https://m-haziq-iqbal.github.io/anime-franchises/`. If you move the addon to another host, rebuild with that URL first: `node scripts/build.mjs --base-url https://your.host/path`.
+
+1. Open your AIOMetadata configuration in a browser and log in to your saved setup.
+2. Go to **Catalogs → Collections** (Collections & Widgets), choose **Build**, and click **Import JSON**.
+3. Paste or upload one of the `collections/*.aiometadata.json` files. Start with `anime-franchises-top-100.aiometadata.json`.
+4. Review the import summary. The file carries catalog definitions for every folder, so the builder should offer to add the needed catalogs as rebuildable/missing catalogs. Apply the import (add the collection and catalogs).
+5. Click **Save** to store the configuration on your AIOMetadata server.
+6. Use **Export & share** to download the layout for **Nuvio** or **Fusion**, then import that exported file in the app.
+
+Each folder's catalog has a fixed public URL, so saving the AIOMetadata configuration is enough; there is no separate addon to install. The addon's `manifest.json` can also be added through **Custom Manifest Integration** if you only want a few individual franchise catalogs.
+
+### Local use instead of GitHub Pages
+
+If you run AIOMetadata yourself on the same machine, you can serve the addon locally:
+
+```powershell
+node scripts/build.mjs --base-url http://127.0.0.1:8787
+node scripts/serve.mjs 8787
+```
+
+AIOMetadata's outbound guard blocks private/loopback addresses by default. Add `127.0.0.1` to the `OUTBOUND_ALLOWED_PRIVATE_HOSTS` setting/environment variable for that AIOMetadata instance, then import the rebuilt collection file.
+
+## Rebuilding and refreshing
+
+```powershell
+# Fetch/refresh AniList pages (cached in data/anilist-pages, resumes where it left off)
+node scripts/scrape-anilist.mjs
+
+# Build catalog JSON and collection files for a host
+node scripts/build.mjs --base-url https://m-haziq-iqbal.github.io/anime-franchises
+
+# Validate the generated files
+node scripts/validate.mjs
+```
+
+The AniList scrape only needs plain Node.js (v18+ for built-in `fetch`). It writes `data/franchises.json`, which `build.mjs` turns into the static addon and AIOMetadata layout files.
+
+## Publishing (GitHub Pages)
+
+The repository is set up to publish the contents of `docs/` from the `main` branch. After a rebuild, commit the updated `docs/` and `collections/` folders and push; GitHub Pages serves them at `https://m-haziq-iqbal.github.io/anime-franchises/`.
+
+## Notes and limitations
+
+- Folder covers use AniList cover art; item cards are resolved by AIOMetadata from their IMDb IDs, so your selected metadata/artwork providers still apply.
+- Catalog pagination is static: the first page is `catalog/anime/franchise-<id>.json`, and further pages are `catalog/anime/franchise-<id>/skip=20.json`, `skip=40.json`, and so on.
+- "Top" ordering is popularity-based and is not a quality ranking. Use the A–Z files if you want every generated franchise.
+- AniList relation data changes over time; rerun the scrape and build to refresh.
