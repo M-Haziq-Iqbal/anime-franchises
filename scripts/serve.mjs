@@ -22,23 +22,37 @@ const server = http.createServer((req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host}`);
     let rel = decodeURIComponent(url.pathname);
-    if (rel === '/') rel = '/index.html';
+    if (rel.endsWith('/')) rel += 'index.html';
     const target = path.resolve(ROOT, `.${rel}`);
-    if (!target.startsWith(ROOT)) {
+    if (target !== ROOT && !target.startsWith(`${ROOT}${path.sep}`)) {
       res.writeHead(403).end('Forbidden');
       return;
     }
+    const send = (file) => {
+      res.writeHead(200, {
+        'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream',
+        'access-control-allow-origin': '*',
+        'cache-control': 'public, max-age=300',
+      });
+      fs.createReadStream(file).pipe(res);
+    };
     fs.stat(target, (err, stat) => {
+      if (!err && stat.isDirectory()) {
+        const index = path.join(target, 'index.html');
+        fs.stat(index, (indexErr, indexStat) => {
+          if (indexErr || !indexStat.isFile()) {
+            res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
+            return;
+          }
+          send(index);
+        });
+        return;
+      }
       if (err || !stat.isFile()) {
         res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
         return;
       }
-      res.writeHead(200, {
-        'content-type': MIME[path.extname(target).toLowerCase()] || 'application/octet-stream',
-        'access-control-allow-origin': '*',
-        'cache-control': 'public, max-age=300',
-      });
-      fs.createReadStream(target).pipe(res);
+      send(target);
     });
   } catch (err) {
     res.writeHead(500, { 'content-type': 'text/plain' }).end(String(err));

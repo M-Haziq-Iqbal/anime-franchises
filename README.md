@@ -3,6 +3,7 @@
 An importable **AIOMetadata collection** plus a static Stremio-compatible catalog addon. Each franchise becomes a folder tile; opening a folder shows that franchise's installments, in release order, as normal IMDb-backed titles that AIOMetadata resolves to its configured metadata providers.
 
 - **Collection files:** [`collections/`](collections/)
+- **Franchise picker (GitHub Pages):** https://m-haziq-iqbal.github.io/anime-franchises/picker/
 - **Static addon (GitHub Pages):** `https://m-haziq-iqbal.github.io/anime-franchises/manifest.json`
 - **Data source:** AniList's public relation graph (top 5,000 popular anime plus everything related to them), mapped to IMDb through [Fribb's anime-lists](https://github.com/Fribb/anime-lists).
 
@@ -18,8 +19,22 @@ LiveChart's franchise list is the closest match to this idea, but its pages are 
 | `anime-franchises-top-250.aiometadata.json` | Same, top 250. |
 | `anime-franchises-a-z.aiometadata.json` | Nine smaller collections split by title (`A–C`, `D–F`, … `#`) covering every franchise. Best for a complete install without one huge folder list. |
 | `anime-franchises-all.aiometadata.json` | One `Anime Franchises · Complete` collection containing every franchise. Large; slower in the builder and client. |
-| `docs/` | The static catalog addon served by GitHub Pages (`manifest.json`, `catalog/anime/…`). |
+| `docs/picker/` | Static franchise picker page: search/filter franchises, tick the ones you want, download your own collection JSON. |
+| `docs/` | The static catalog addon served by GitHub Pages (`manifest.json`, `catalog/anime/…`, `picker-data.json`). |
+| `picker-src/` | Source files for the picker (`index.html`, `app.js`, `style.css`); `build.mjs` copies them into `docs/picker/`. |
 | `scripts/` | Reproducible data collection, build, validation, and local-server scripts. |
+
+## Franchise picker
+
+Open https://m-haziq-iqbal.github.io/anime-franchises/picker/ to build a custom collection without editing files:
+
+1. The page starts with the top 100 franchises ticked. Search, filter by genre, sort, or use the presets (**Top 100**, **Top 250**, **Select shown**, **Clear all**).
+2. Toggle individual franchises on the cards.
+3. Optionally change the collection title.
+4. Click **Download collection JSON** (or **Copy JSON**).
+5. Import the downloaded `*.aiometadata.json` file into AIOMetadata the same way as the files in `collections/`.
+
+Everything runs in the browser — there is no backend. The selected franchise IDs are kept in the URL hash (`#ids=16498,235,…`), so you can bookmark or share a selection; opening a shared link restores it. The picker writes the same built-in `aiometadataCollections` layout format, including each chosen folder's embedded catalog blueprint. Collections with more than 100 folders omit the All tab to keep them light.
 
 The current build contains **354 franchises** and **1,308 IMDb-mapped installments** (generated 2026-12-30).
 

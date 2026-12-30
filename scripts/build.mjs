@@ -12,6 +12,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const DATA = path.join(ROOT, 'data');
 const SITE = path.join(ROOT, 'docs');
 const COLLECTIONS = path.join(ROOT, 'collections');
+const PICKER_SRC = path.join(ROOT, 'picker-src');
 
 const args = process.argv.slice(2);
 function arg(name, fallback) {
@@ -214,6 +215,30 @@ async function main() {
   };
   await writeJson(path.join(SITE, 'manifest.json'), manifest, true);
 
+  // Data for the static franchise picker page (docs/picker/).
+  const pickerFranchises = byFavorites.map((franchise, index) => {
+    const genres = genresById.get(franchise.id) || [];
+    return {
+      id: franchise.id,
+      title: franchise.title,
+      year: franchise.year ?? null,
+      itemCount: franchise.items.length,
+      genres,
+      cover: largePoster(franchise.items[0]?.poster || ''),
+      rank: index + 1,
+      catalogId: aiometadataId(franchise),
+      sourceUrl: catalogUrl(franchise),
+      blueprint: blueprint(franchise, genres),
+    };
+  });
+  await writeJson(path.join(SITE, 'picker-data.json'), {
+    generatedAt: NOW,
+    baseUrl: BASE_URL,
+    manifestId: MANIFEST_ID,
+    total: pickerFranchises.length,
+    franchises: pickerFranchises,
+  });
+
   // Layout files -------------------------------------------------------------
   const top100 = byFavorites.slice(0, 100);
   const top250 = byFavorites.slice(0, 250);
@@ -302,11 +327,15 @@ async function main() {
 <h1>Anime Franchises (AniList)</h1>
 <p>A static Stremio-compatible catalog addon for AIOMetadata. Each catalog is one anime franchise, with its installments mapped to IMDb IDs.</p>
 <p><strong>Sources:</strong> ${all.length} franchises, ${franchises.reduce((n, f) => n + f.items.length, 0)} mapped installments. Franchise grouping built from the <a href="https://anilist.co">AniList</a> anime relation graph; ID mapping from Fribb's anime-lists.</p>
+<p><a href="picker/"><strong>Open the franchise picker →</strong></a> — choose exactly which franchises to include and download a ready-to-import AIOMetadata collection JSON.</p>
 <p><a href="manifest.json">manifest.json</a></p>
-<p>This addon is meant to be imported through an AIOMetadata collection file. Import one of the JSON files from the <code>collections/</code> folder in AIOMetadata's Collections &amp; Widgets → Import JSON.</p>
+<p>This addon is meant to be imported through an AIOMetadata collection file. Import one of the JSON files from the <code>collections/</code> folder in AIOMetadata's Collections &amp; Widgets → Import JSON, or use the picker above to make your own.</p>
 </body></html>`;
   await fs.writeFile(path.join(SITE, 'index.html'), html);
   await fs.writeFile(path.join(SITE, '.nojekyll'), '');
+
+  // Static picker app: copied as-is next to the generated picker-data.json.
+  await fs.cp(PICKER_SRC, path.join(SITE, 'picker'), { recursive: true });
 
   const summary = {
     generatedAt: NOW,

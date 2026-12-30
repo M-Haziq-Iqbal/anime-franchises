@@ -1,0 +1,437 @@
+const state = {
+  data: null,
+  franchises: [],
+  byId: new Map(),
+  selected: new Set(),
+  query: '',
+  genre: 'all',
+  sort: 'popular',
+  view: 'all',
+};
+
+const $ = (id) => document.getElementById(id);
+
+function normalize(value) {
+  return String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function plural(count, one, many) {
+  return count === 1 ? one : many;
+}
+
+function slugify(value) {
+  return String(value ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60) || 'anime-franchises';
+}
+
+function init() {
+  bindEvents();
+  return loadData().catch((err) => {
+    console.error(err);
+    const message = `Could not load franchise data: ${err.message}`;
+    setStatus(message, true);
+    const empty = $('empty');
+    empty.hidden = false;
+    empty.textContent = message;
+    $('results-info').textContent = '';
+  });
+}
+
+async function loadData() {
+  const res = await fetch('../picker-data.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error(`picker-data.json returned HTTP ${res.status}`);
+  const data = await res.json();
+  if (!Array.isArray(data.franchises)) throw new Error('picker-data.json has no franchises array');
+
+  state.data = data;
+  state.franchises = [...data.franchises].sort((a, b) => a.rank - b.rank);
+  state.byId = new Map(state.franchises.map((f) => [f.id, f]));
+
+  populateGenres();
+  applyInitialSelection();
+
+  $('total-count').textContent = String(state.franchises.length);
+  renderList();
+  updateSummary();
+  updateHash();
+}
+
+function selectionFromHash() {
+  const match = window.location.hash.match(/(?:^#|&)ids=([^&]*)/);
+  if (!match) return null;
+  let value = match[1];
+  try {
+    value = decodeURIComponent(value);
+  } catch {
+    // Keep the raw value if it is not valid percent-encoding.
+  }
+  const ids = new Set();
+  for (const token of value.split(',')) {
+    if (!token) continue;
+    const id = Number(token);
+    if (state.byId.has(id)) ids.add(id);
+  }
+  return ids;
+}
+
+function applyInitialSelection() {
+  const fromHash = selectionFromHash();
+  if (fromHash) {
+    state.selected = fromHash;
+    return;
+  }
+  // No shared selection in the URL: start with the top 100 ticked.
+  for (const f of state.franchises) {
+    if (f.rank <= 100) state.selected.add(f.id);
+  }
+}
+
+function populateGenres() {
+  const counts = new Map();
+  for (const f of state.franchises) {
+    for (const g of f.genres || []) counts.set(g, (counts.get(g) || 0) + 1);
+  }
+  const genres = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const select = $('genre');
+  select.replaceChildren();
+  const all = document.createElement('option');
+  all.value = 'all';
+  all.textContent = 'All genres';
+  select.append(all);
+  for (const [genre, count] of genres) {
+    const option = document.createElement('option');
+    option.value = genre;
+    option.textContent = `${genre} (${count})`;
+    select.append(option);
+  }
+}
+
+function bindEvents() {
+  $('search').addEventListener('input', (event) => {
+    state.query = event.target.value;
+    renderList();
+  });
+  $('genre').addEventListener('change', (event) => {
+    state.genre = event.target.value;
+    renderList();
+  });
+  $('sort').addEventListener('change', (event) => {
+    state.sort = event.target.value;
+    renderList();
+  });
+  $('view').addEventListener('change', (event) => {
+    state.view = event.target.value;
+    renderList();
+  });
+
+  $('preset-top100').addEventListener('click', () => {
+    setSelection(state.franchises.filter((f) => f.rank <= 100).map((f) => f.id));
+  });
+  $('preset-top250').addEventListener('click', () => {
+    setSelection(state.franchises.filter((f) => f.rank <= 250).map((f) => f.id));
+  });
+  $('select-shown').addEventListener('click', () => {
+    for (const f of getFiltered()) state.selected.add(f.id);
+    afterSelectionChange();
+  });
+  $('clear-all').addEventListener('click', () => setSelection([]));
+
+  $('download-btn').addEventListener('click', downloadCollection);
+  $('copy-btn').addEventListener('click', copyCollection);
+
+  $('collection-title').addEventListener('input', () => clearStatus());
+
+  // Opening or pasting a shared #ids=… URL into an already-open tab.
+  window.addEventListener('hashchange', () => {
+    if (!state.data) return;
+    const fromHash = selectionFromHash();
+    if (!fromHash) return;
+    state.selected = fromHash;
+    clearStatus();
+    renderList();
+    updateSummary();
+  });
+}
+
+function setSelection(ids) {
+  state.selected = new Set(ids);
+  afterSelectionChange();
+}
+
+function afterSelectionChange() {
+  clearStatus();
+  updateHash();
+  renderList();
+  updateSummary();
+}
+
+function getFiltered() {
+  const q = normalize(state.query.trim());
+  const wantedGenre = state.genre;
+  const view = state.view;
+
+  const list = state.franchises.filter((f) => {
+    if (wantedGenre !== 'all' && !(f.genres || []).includes(wantedGenre)) return false;
+    const isSelected = state.selected.has(f.id);
+    if (view === 'selected' && !isSelected) return false;
+    if (view === 'unselected' && isSelected) return false;
+    if (q) {
+      const haystack = normalize(`${f.title} ${f.year ?? ''} ${f.genres || []}`.replace(/,/g, ' '));
+      if (!haystack.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const sorters = {
+    popular: (a, b) => a.rank - b.rank,
+    title: (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }) || a.rank - b.rank,
+    items: (a, b) => b.itemCount - a.itemCount || a.rank - b.rank,
+    year: (a, b) => (b.year || 0) - (a.year || 0) || a.rank - b.rank,
+  };
+  return list.sort(sorters[state.sort] || sorters.popular);
+}
+
+function renderList() {
+  const filtered = getFiltered();
+  const grid = $('grid');
+  const empty = $('empty');
+  const fragment = document.createDocumentFragment();
+
+  for (const f of filtered) fragment.append(buildCard(f));
+  grid.replaceChildren(fragment);
+
+  const total = state.franchises.length;
+  grid.hidden = filtered.length === 0;
+  empty.hidden = filtered.length !== 0;
+  empty.textContent = 'No franchises match the current filters.';
+
+  $('results-info').textContent = filtered.length === total
+    ? `Showing all ${total} franchises`
+    : `Showing ${filtered.length} of ${total} franchises`;
+}
+
+function buildCard(f) {
+  const selected = state.selected.has(f.id);
+  const card = document.createElement('label');
+  card.className = `card${selected ? ' selected' : ''}`;
+  card.dataset.id = String(f.id);
+
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.className = 'card-check';
+  input.checked = selected;
+  input.setAttribute('aria-label', `${selected ? 'Remove' : 'Add'} ${f.title}`);
+  input.addEventListener('change', () => {
+    if (input.checked) state.selected.add(f.id);
+    else state.selected.delete(f.id);
+    card.classList.toggle('selected', input.checked);
+    input.setAttribute('aria-label', `${input.checked ? 'Remove' : 'Add'} ${f.title}`);
+    clearStatus();
+    updateHash();
+    updateSummary();
+    if (state.view !== 'all') renderList();
+  });
+
+  const rank = document.createElement('span');
+  rank.className = 'card-rank';
+  rank.textContent = `#${f.rank}`;
+  rank.title = `Popularity rank #${f.rank}`;
+
+  const img = document.createElement('img');
+  img.className = 'card-cover';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.alt = '';
+  if (f.cover) img.src = f.cover;
+  else img.classList.add('missing');
+  img.addEventListener('error', () => img.classList.add('missing'));
+
+  const body = document.createElement('div');
+  body.className = 'card-body';
+
+  const title = document.createElement('div');
+  title.className = 'card-title';
+  title.textContent = f.title;
+  title.title = f.title;
+
+  const meta = document.createElement('div');
+  meta.className = 'card-meta';
+  const count = Number(f.itemCount) || 0;
+  meta.textContent = `${f.year || '—'} · ${count} ${plural(count, 'title', 'titles')}`;
+
+  const tags = document.createElement('div');
+  tags.className = 'card-tags';
+  const genreList = f.genres || [];
+  tags.textContent = genreList.slice(0, 3).join(' · ') || 'Anime';
+  if (genreList.length > 0) tags.title = genreList.join(', ');
+
+  body.append(title, meta, tags);
+  card.append(input, rank, img, body);
+  return card;
+}
+
+function updateSummary() {
+  const count = state.selected.size;
+  $('selected-count').textContent = String(count);
+
+  const download = $('download-btn');
+  const copy = $('copy-btn');
+  download.disabled = count === 0;
+  copy.disabled = count === 0;
+
+  const note = $('panel-note');
+  if (count === 0) {
+    note.textContent = 'Select at least one franchise.';
+  } else if (count <= 100) {
+    note.textContent = `${count} ${plural(count, 'folder', 'folders')}. The collection's All tab will be included.`;
+  } else {
+    note.textContent = `${count} folders. The All tab is omitted for large collections.`;
+  }
+}
+
+function updateHash() {
+  const ids = [...state.selected].sort((a, b) => a - b);
+  const hash = `#ids=${ids.join(',')}`;
+  try {
+    history.replaceState(null, '', `${window.location.pathname}${window.location.search}${hash}`);
+  } catch {
+    // file:// or a restricted context; the picker still works without the URL update.
+  }
+}
+
+function buildLayout() {
+  if (!state.data || state.selected.size === 0) return null;
+
+  const title = ($('collection-title').value || '').trim() || 'Anime Franchises';
+  const chosen = state.franchises
+    .filter((f) => state.selected.has(f.id))
+    .sort((a, b) => a.rank - b.rank);
+
+  const folders = chosen.map((f) => ({
+    id: `folder-${f.id}`,
+    title: f.title,
+    shape: 'POSTER',
+    hideTitle: false,
+    coverImageUrl: f.cover || '',
+    coverEmoji: '',
+    focusGifUrl: '',
+    focusGifEnabled: true,
+    heroBackdropUrl: '',
+    heroVideoUrl: '',
+    titleLogoUrl: '',
+    sources: [
+      {
+        catalogId: f.catalogId,
+        type: 'anime',
+        name: f.title,
+        genre: 'None',
+        baseType: 'anime',
+        aiometadata: { version: 1, catalog: f.blueprint },
+      },
+    ],
+  }));
+
+  return {
+    exportType: 'aiometadataCollections',
+    exportVersion: 1,
+    entries: [
+      {
+        kind: 'collection',
+        id: 'anime-franchises-custom',
+        title,
+        hideTitle: false,
+        backdropImageUrl: '',
+        pinToTop: true,
+        focusGlowEnabled: true,
+        viewMode: 'TABBED_GRID',
+        showAllTab: chosen.length <= 100,
+        folders,
+      },
+    ],
+  };
+}
+
+function collectionJson() {
+  const layout = buildLayout();
+  return layout ? JSON.stringify(layout, null, 2) : null;
+}
+
+function downloadCollection() {
+  const layout = buildLayout();
+  if (!layout) return;
+  const json = JSON.stringify(layout, null, 2);
+  const title = layout.entries[0].title;
+  const count = layout.entries[0].folders.length;
+  const filename = `${slugify(title)}.aiometadata.json`;
+
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+  setStatus(`Downloaded ${filename} with ${count} ${plural(count, 'franchise', 'franchises')}.`);
+}
+
+async function copyCollection() {
+  const json = collectionJson();
+  if (!json) return;
+  const count = state.selected.size;
+  const copied = await copyText(json);
+  if (copied) {
+    setStatus(`Copied JSON for ${count} ${plural(count, 'franchise', 'franchises')} to the clipboard.`);
+  } else {
+    setStatus('Clipboard copy was blocked. Use Download JSON instead.', true);
+  }
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to the textarea fallback.
+    }
+  }
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.top = '-1000px';
+  area.style.opacity = '0';
+  document.body.append(area);
+  area.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  area.remove();
+  return ok;
+}
+
+function setStatus(message, isError = false) {
+  const status = $('status');
+  status.textContent = message;
+  status.classList.toggle('error', isError);
+}
+
+function clearStatus() {
+  setStatus('');
+}
+
+init();

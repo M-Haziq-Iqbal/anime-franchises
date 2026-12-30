@@ -126,6 +126,43 @@ try {
   fail(`manifest.json invalid: ${err.message}`);
 }
 
+// Verify the static franchise picker and its data.
+for (const asset of ['picker/index.html', 'picker/app.js', 'picker/style.css']) {
+  try {
+    const stat = await fs.stat(path.join(SITE, asset));
+    if (!stat.isFile() || stat.size === 0) fail(`picker asset missing or empty: ${asset}`);
+  } catch {
+    fail(`picker asset missing: ${asset}`);
+  }
+}
+try {
+  const picker = JSON.parse(await fs.readFile(path.join(SITE, 'picker-data.json'), 'utf8'));
+  if (!Array.isArray(picker.franchises)) {
+    fail('picker-data.json has no franchises array');
+  } else {
+    if (picker.franchises.length !== manifest.catalogs.length) {
+      fail(`picker-data.json has ${picker.franchises.length} franchises, manifest has ${manifest.catalogs.length}`);
+    }
+    const ranks = new Set();
+    for (const f of picker.franchises) {
+      if (!Number.isFinite(f.id) || !f.title) fail('picker-data.json has an entry without id/title');
+      if (!Number.isFinite(f.rank) || ranks.has(f.rank)) fail(`picker-data.json has invalid/duplicate rank for ${f.title}`);
+      ranks.add(f.rank);
+      if (!manifestIds.has(`anime:${f.blueprint?.manifestData?.id}`)) {
+        fail(`picker-data.json catalog missing from manifest: ${f.title}`);
+      }
+      if (f.blueprint?.id !== f.catalogId || f.blueprint?.sourceUrl !== f.sourceUrl) {
+        fail(`picker-data.json blueprint mismatch: ${f.title}`);
+      }
+      if (!f.sourceUrl.startsWith(`${BASE_URL}/`)) {
+        fail(`picker-data.json sourceUrl does not start with base URL: ${f.title}`);
+      }
+    }
+  }
+} catch (err) {
+  fail(`picker-data.json missing/invalid: ${err.message}`);
+}
+
 if (errors > 30) console.error(`... and ${errors - 30} more errors`);
-console.log(JSON.stringify({ files: files.length, totalFolders, totalSources, manifestCatalogs: manifest.catalogs.length, errors, baseUrl: BASE_URL, basePath: BASE_PATH }, null, 2));
+console.log(JSON.stringify({ files: files.length, totalFolders, totalSources, manifestCatalogs: manifest.catalogs.length, pickerAssets: 3, errors, baseUrl: BASE_URL, basePath: BASE_PATH }, null, 2));
 process.exit(errors > 0 ? 1 : 0);
