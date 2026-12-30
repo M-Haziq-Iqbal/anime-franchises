@@ -309,7 +309,10 @@ function buildCard(f) {
   const meta = document.createElement('span');
   meta.className = 'card-meta';
   const count = Number(f.itemCount) || 0;
-  meta.textContent = `${f.year || '—'} · ${count} ${plural(count, 'title', 'titles')}`;
+  const installmentCount = Number(f.installmentCount) || count;
+  const metaParts = [`${count} ${plural(count, 'title', 'titles')}`];
+  if (installmentCount !== count) metaParts.push(`${installmentCount} installments`);
+  meta.textContent = `${f.year || '?'} ? ${metaParts.join(' ? ')}`;
 
   const tags = document.createElement('span');
   tags.className = 'card-tags';
@@ -319,7 +322,7 @@ function buildCard(f) {
 
   const cta = document.createElement('span');
   cta.className = 'card-cta';
-  cta.textContent = 'View titles →';
+  cta.textContent = 'View installments ?';
 
   body.append(title, meta, tags, cta);
   open.append(img, body);
@@ -344,8 +347,9 @@ function formatLabel(kind, type) {
 }
 
 function buildTitleItem(entry, index) {
+  const status = entry.status || (entry.imdbId ? 'catalog' : 'unmapped');
   const li = document.createElement('li');
-  li.className = 'title-item';
+  li.className = `title-item is-${status}`;
 
   const num = document.createElement('span');
   num.className = 'title-num';
@@ -356,15 +360,17 @@ function buildTitleItem(entry, index) {
   info.className = 'title-info';
 
   const imdbUrl = entry.imdbId ? `https://www.imdb.com/title/${entry.imdbId}/` : '';
+  const anilistUrl = entry.anilistId ? `https://anilist.co/anime/${entry.anilistId}/` : '';
+  const href = imdbUrl || anilistUrl;
 
-  const name = document.createElement(imdbUrl ? 'a' : 'span');
+  const name = document.createElement(href ? 'a' : 'span');
   name.className = 'title-name';
   name.textContent = entry.title;
-  if (imdbUrl) {
-    name.href = imdbUrl;
+  if (href) {
+    name.href = href;
     name.target = '_blank';
     name.rel = 'noopener';
-    name.title = 'Open on IMDb';
+    name.title = imdbUrl ? 'Open on IMDb' : 'Open on AniList';
   }
 
   const meta = document.createElement('div');
@@ -390,6 +396,23 @@ function buildTitleItem(entry, index) {
     meta.append(imdb);
   }
 
+  if (status === 'collapsed') {
+    const stateBadge = document.createElement('span');
+    stateBadge.className = 'title-state is-collapsed';
+    stateBadge.textContent = entry.groupedUnder
+      ? `Shares IMDb series with ${entry.groupedUnder}`
+      : 'Shares an existing IMDb series';
+    stateBadge.title = entry.imdbId
+      ? `Grouped under the same IMDb card (${entry.imdbId})`
+      : 'Grouped under the same IMDb card';
+    meta.append(stateBadge);
+  } else if (status === 'unmapped') {
+    const stateBadge = document.createElement('span');
+    stateBadge.className = 'title-state is-unmapped';
+    stateBadge.textContent = 'Not in catalog — no IMDb mapping';
+    meta.append(stateBadge);
+  }
+
   info.append(name, meta);
   li.append(num, info);
   return li;
@@ -400,8 +423,18 @@ function openDialog(id) {
   if (!f) return;
 
   state.dialogId = id;
+  const titles = Array.isArray(f.titles) ? f.titles : [];
+  const statusOf = (t) => t.status || (t.imdbId ? 'catalog' : 'unmapped');
+  const catalogCount = Number(f.itemCount) || titles.filter((t) => statusOf(t) === 'catalog').length;
+  const installmentCount = titles.length;
+  const collapsedCount = titles.filter((t) => statusOf(t) === 'collapsed').length;
+  const unmappedCount = titles.filter((t) => statusOf(t) === 'unmapped').length;
+
   $('dialog-title').textContent = f.title;
-  $('dialog-meta').textContent = `${f.year || '—'} · ${f.itemCount} ${plural(Number(f.itemCount) || 0, 'title', 'titles')} · Popularity #${f.rank}`;
+  const countText = installmentCount === catalogCount
+    ? `${catalogCount} ${plural(catalogCount, 'title', 'titles')}`
+    : `${catalogCount} ${plural(catalogCount, 'catalog title', 'catalog titles')} · ${installmentCount} installments`;
+  $('dialog-meta').textContent = `${f.year || '—'} · ${countText} · Popularity #${f.rank}`;
   $('dialog-genres').textContent = (f.genres || []).join(' · ') || 'Anime';
 
   const cover = $('dialog-cover');
@@ -415,8 +448,24 @@ function openDialog(id) {
     cover.classList.add('missing');
   }
 
-  const titles = Array.isArray(f.titles) ? f.titles : [];
-  $('dialog-count').textContent = `(${titles.length})`;
+  $('dialog-count').textContent = `(${installmentCount})`;
+
+  const summary = $('dialog-summary');
+  if (collapsedCount > 0 || unmappedCount > 0) {
+    const notes = [];
+    if (collapsedCount > 0) {
+      notes.push(`${collapsedCount} ${plural(collapsedCount, 'shares', 'share')} an IMDb series with another entry`);
+    }
+    if (unmappedCount > 0) {
+      notes.push(`${unmappedCount} ${plural(unmappedCount, 'has', 'have')} no IMDb mapping`);
+    }
+    summary.textContent = `${catalogCount} ${plural(catalogCount, 'title appears', 'titles appear')} as ${plural(catalogCount, 'a separate catalog card', 'separate catalog cards')}. Shown for reference: ${notes.join(' · ')}.`;
+    summary.hidden = false;
+  } else {
+    summary.textContent = '';
+    summary.hidden = true;
+  }
+
   const list = $('dialog-titles');
   list.replaceChildren();
   titles.forEach((entry, index) => list.append(buildTitleItem(entry, index)));

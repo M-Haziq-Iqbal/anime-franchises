@@ -652,6 +652,21 @@ body.dialog-open {
   font-weight: 500;
 }
 
+.dialog-summary {
+  margin: 6px 0 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.dialog-summary[hidden] {
+  display: none;
+}
+
 .title-list {
   margin: 0;
   padding: 0;
@@ -695,6 +710,32 @@ body.dialog-open {
 
 .title-name:hover {
   color: var(--accent);
+}
+
+.title-item.is-unmapped .title-name {
+  color: var(--muted);
+  font-weight: 550;
+}
+
+.title-state {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.title-state.is-collapsed {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.title-state.is-unmapped {
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--muted);
 }
 
 .title-meta {

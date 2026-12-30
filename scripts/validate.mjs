@@ -170,13 +170,26 @@ try {
       if (!f.sourceUrl.startsWith(`${BASE_URL}/`)) {
         fail(`picker-data.json sourceUrl does not start with base URL: ${f.title}`);
       }
-      if (!Array.isArray(f.titles) || f.titles.length !== f.itemCount) {
+      if (!Array.isArray(f.titles) || f.titles.length !== f.installmentCount) {
         fail(`picker-data.json titles count mismatch: ${f.title}`);
       } else {
+        let catalogCount = 0;
         for (const t of f.titles) {
-          if (!t.title || !/^tt\d+$/.test(t.imdbId || '')) {
-            fail(`picker-data.json invalid title row in ${f.title}: ${JSON.stringify(t)}`);
+          if (!t.title) fail(`picker-data.json title row without title in ${f.title}`);
+          if (!['catalog', 'collapsed', 'unmapped'].includes(t.status)) {
+            fail(`picker-data.json bad title status in ${f.title}: ${JSON.stringify(t)}`);
           }
+          if (t.status === 'catalog') {
+            catalogCount += 1;
+            if (!/^tt\d+$/.test(t.imdbId || '')) fail(`picker-data.json catalog title without IMDb id in ${f.title}`);
+          }
+          if (t.status === 'collapsed') {
+            if (!/^tt\d+$/.test(t.imdbId || '') || !t.groupedUnder) fail(`picker-data.json collapsed title missing IMDb/group in ${f.title}`);
+          }
+          if (t.status === 'unmapped' && t.imdbId) fail(`picker-data.json unmapped title has IMDb id in ${f.title}`);
+        }
+        if (catalogCount !== f.itemCount) {
+          fail(`picker-data.json catalog card count mismatch for ${f.title}: ${catalogCount} vs ${f.itemCount}`);
         }
       }
     }

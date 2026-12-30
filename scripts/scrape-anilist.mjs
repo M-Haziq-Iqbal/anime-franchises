@@ -390,10 +390,11 @@ async function main() {
 
   const records = [];
   let skippedSmall = 0;
-  let skippedUnmapped = 0;
+  let skippedNoImdb = 0;
   for (const ids of components.values()) {
     const members = ids.map((id) => nodes.get(id));
     const skipped = [];
+    const mappingByNode = new Map();
     const bestByImdb = new Map();
     const sortedMembers = [...members].sort((a, b) => {
       const da = dateOf(a), db = dateOf(b);
@@ -405,6 +406,7 @@ async function main() {
         skipped.push({ anilistId: node.id, malId: node.idMal ?? null, title: titleOf(node), format: node.format });
         continue;
       }
+      mappingByNode.set(node.id, mapping);
       const current = bestByImdb.get(mapping.imdbId);
       if (!current || isBetterForSameImdb(node, current.node)) {
         bestByImdb.set(mapping.imdbId, { node, mapping });
@@ -428,12 +430,48 @@ async function main() {
         };
       })
       .sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || b.popularity - a.popularity);
+
+    // Every AniList installment, including ones collapsed onto an existing IMDb
+    // card or lacking an IMDb mapping. The picker shows these for reference.
+    const installments = sortedMembers.map((node) => {
+      const mapping = mappingByNode.get(node.id) || null;
+      const date = dateOf(node);
+      let status = 'unmapped';
+      let groupedUnder = '';
+      if (mapping) {
+        const chosen = bestByImdb.get(mapping.imdbId);
+        if (chosen?.node.id === node.id) status = 'catalog';
+        else if (chosen) {
+          status = 'collapsed';
+          groupedUnder = titleOf(chosen.node);
+        }
+      }
+      const type = mapping
+        ? ((mapping.type || '').toLowerCase() === 'movie' ? 'movie' : 'series')
+        : (node.format === 'MOVIE' ? 'movie' : 'series');
+      return {
+        title: titleOf(node),
+        altTitle: romajiOf(node),
+        anilistId: node.id,
+        malId: node.idMal ?? mapping?.malId ?? null,
+        kind: node.format || mapping?.type || '',
+        type,
+        date: date.y === 9999 ? '' : date.key,
+        year: date.y === 9999 ? null : date.y,
+        imdbId: mapping?.imdbId || null,
+        status,
+        ...(groupedUnder ? { groupedUnder } : {}),
+      };
+    });
+
+    // A franchise needs at least two AniList installments and at least one
+    // IMDb-mapped title to open as a non-empty folder.
     if (members.length < 2) {
       skippedSmall += 1;
       continue;
     }
-    if (mapped.length < 2) {
-      skippedUnmapped += 1;
+    if (mapped.length < 1) {
+      skippedNoImdb += 1;
       continue;
     }
 
@@ -474,7 +512,10 @@ async function main() {
       mainFormat: main.format || '',
       year: mainDate.y === 9999 ? null : mainDate.y,
       totalEntries: members.length,
+      itemCount: mapped.length,
+      installmentCount: installments.length,
       items: mapped,
+      installments,
       skipped,
     });
   }
@@ -492,8 +533,10 @@ async function main() {
 
   records.sort((a, b) => b.popularity - a.popularity);
   const totalItems = records.reduce((n, r) => n + r.items.length, 0);
-  console.error(`Done: ${records.length} franchises (>=2 mapped items), ${totalItems} mapped items. Skipped: ${skippedSmall} singletons, ${skippedUnmapped} unmapped components.`);
-  console.error('Top 15:', records.slice(0, 15).map((r) => `${r.title} (${r.items.length})`).join(' | '));
+  const totalInstallments = records.reduce((n, r) => n + r.installments.length, 0);
+  const singleCard = records.filter((r) => r.items.length === 1).length;
+  console.error(`Done: ${records.length} franchises (>=2 installments, >=1 mapped title), ${totalItems} IMDb-mapped catalog titles, ${totalInstallments} AniList installments (${singleCard} franchises with a single catalog card). Skipped: ${skippedSmall} singletons, ${skippedNoImdb} components with no IMDb mapping.`);
+  console.error('Top 15:', records.slice(0, 15).map((r) => `${r.title} (${r.items.length} cards/${r.installments.length} installments)`).join(' | '));
 
   await fs.writeFile(path.join(DATA, 'franchises.json'), JSON.stringify(records, null, 2));
   await fs.writeFile(path.join(DATA, 'franchises-empty.json'), JSON.stringify([], null, 2));
@@ -505,9 +548,13 @@ async function main() {
     components: components.size,
     franchises: records.length,
     mappedItems: totalItems,
+    totalInstallments,
+    singleCardFranchises: singleCard,
+    skippedSingletons: skippedSmall,
+    skippedNoImdb,
     relationTypeCounts,
     excludedOtherCharacterExamples: otherExamples,
-    topFranchises: records.slice(0, 30).map((r) => ({ title: r.title, year: r.year, entries: r.items.length, popularity: r.popularity })),
+    topFranchises: records.slice(0, 30).map((r) => ({ title: r.title, year: r.year, entries: r.items.length, installments: r.installments.length, popularity: r.popularity })),
   }, null, 2));
 }
 

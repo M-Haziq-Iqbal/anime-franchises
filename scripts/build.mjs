@@ -223,20 +223,24 @@ async function main() {
       title: franchise.title,
       year: franchise.year ?? null,
       itemCount: franchise.items.length,
+      installmentCount: franchise.installmentCount ?? franchise.installments?.length ?? franchise.items.length,
       genres,
       cover: largePoster(franchise.items[0]?.poster || ''),
       rank: index + 1,
       catalogId: aiometadataId(franchise),
       sourceUrl: catalogUrl(franchise),
       blueprint: blueprint(franchise, genres),
-      titles: franchise.items.map((item) => {
+      titles: (franchise.installments || franchise.items.map((item) => ({ ...item, status: 'catalog' }))).map((item) => {
         const year = ((item.date || item.premiere || '').match(/\b(19|20)\d{2}\b/) || [])[0];
         return {
           title: item.title,
-          year: year ? Number(year) : null,
+          year: item.year ?? (year ? Number(year) : null),
           kind: item.kind || '',
           type: item.type || 'series',
-          imdbId: item.imdbId,
+          imdbId: item.imdbId || '',
+          status: item.status || (item.imdbId ? 'catalog' : 'unmapped'),
+          groupedUnder: item.groupedUnder || '',
+          anilistId: item.anilistId ?? null,
         };
       }),
     };
@@ -359,7 +363,8 @@ async function main() {
     baseUrl: BASE_URL,
     manifestId: MANIFEST_ID,
     franchiseCount: all.length,
-    installmentCount: franchises.reduce((n, f) => n + f.items.length, 0),
+    catalogTitleCount: franchises.reduce((n, f) => n + f.items.length, 0),
+    installmentCount: franchises.reduce((n, f) => n + (f.installments?.length ?? f.items.length), 0),
     catalogFiles,
     franchisePages: manifestCatalogs.length,
     largest: [...franchises].sort((a, b) => b.items.length - a.items.length).slice(0, 10).map((f) => ({ title: f.title, items: f.items.length })),
