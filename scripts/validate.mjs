@@ -126,14 +126,27 @@ try {
   fail(`manifest.json invalid: ${err.message}`);
 }
 
-// Verify the static franchise picker and its data.
-for (const asset of ['picker/index.html', 'picker/app.js', 'picker/style.css']) {
+// Verify the static franchise picker and its data. The picker is the site root;
+// /picker/ is kept only as a redirect for old shared links.
+for (const asset of ['index.html', 'app.js', 'style.css', 'picker/index.html']) {
   try {
     const stat = await fs.stat(path.join(SITE, asset));
     if (!stat.isFile() || stat.size === 0) fail(`picker asset missing or empty: ${asset}`);
   } catch {
     fail(`picker asset missing: ${asset}`);
   }
+}
+try {
+  const rootIndex = await fs.readFile(path.join(SITE, 'index.html'), 'utf8');
+  if (!rootIndex.includes('app.js') || !rootIndex.includes('id="grid"')) {
+    fail('root index.html is not the picker page');
+  }
+  const redirect = await fs.readFile(path.join(SITE, 'picker/index.html'), 'utf8');
+  if (!redirect.includes("location.replace('../' + location.search + location.hash)")) {
+    fail('picker/index.html is not the expected redirect page');
+  }
+} catch (err) {
+  fail(`could not read picker HTML: ${err.message}`);
 }
 try {
   const picker = JSON.parse(await fs.readFile(path.join(SITE, 'picker-data.json'), 'utf8'));

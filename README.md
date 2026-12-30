@@ -3,7 +3,7 @@
 An importable **AIOMetadata collection** plus a static Stremio-compatible catalog addon. Each franchise becomes a folder tile; opening a folder shows that franchise's installments, in release order, as normal IMDb-backed titles that AIOMetadata resolves to its configured metadata providers.
 
 - **Collection files:** [`collections/`](collections/)
-- **Franchise picker (GitHub Pages):** https://m-haziq-iqbal.github.io/anime-franchises/picker/
+- **Franchise picker (GitHub Pages root):** https://m-haziq-iqbal.github.io/anime-franchises/ (`/picker/` redirects here and keeps any shared `#ids=…` selection)
 - **Static addon (GitHub Pages):** `https://m-haziq-iqbal.github.io/anime-franchises/manifest.json`
 - **Data source:** AniList's public relation graph (top 5,000 popular anime plus everything related to them), mapped to IMDb through [Fribb's anime-lists](https://github.com/Fribb/anime-lists).
 
@@ -19,14 +19,14 @@ LiveChart's franchise list is the closest match to this idea, but its pages are 
 | `anime-franchises-top-250.aiometadata.json` | Same, top 250. |
 | `anime-franchises-a-z.aiometadata.json` | Nine smaller collections split by title (`A–C`, `D–F`, … `#`) covering every franchise. Best for a complete install without one huge folder list. |
 | `anime-franchises-all.aiometadata.json` | One `Anime Franchises · Complete` collection containing every franchise. Large; slower in the builder and client. |
-| `docs/picker/` | Static franchise picker page: search/filter franchises, tick the ones you want, download your own collection JSON. |
-| `docs/` | The static catalog addon served by GitHub Pages (`manifest.json`, `catalog/anime/…`, `picker-data.json`). |
-| `picker-src/` | Source files for the picker (`index.html`, `app.js`, `style.css`); `build.mjs` copies them into `docs/picker/`. |
+| `docs/` | The GitHub Pages site: the franchise picker is the main page (`index.html`, `app.js`, `style.css`), plus `manifest.json`, `catalog/anime/…`, and `picker-data.json`. |
+| `docs/picker/index.html` | Old `/picker/` links redirect to the root while preserving `?…` and `#ids=…`. |
+| `picker-src/` | Source files for the picker (`index.html`, `app.js`, `style.css`); `build.mjs` copies them to the `docs/` root. |
 | `scripts/` | Reproducible data collection, build, validation, and local-server scripts. |
 
 ## Franchise picker
 
-Open https://m-haziq-iqbal.github.io/anime-franchises/picker/ to build a custom collection without editing files:
+Open https://m-haziq-iqbal.github.io/anime-franchises/ to build a custom collection without editing files:
 
 1. The page starts with the top 100 franchises ticked. Search, filter by genre, sort, or use the presets (**Top 100**, **Top 250**, **Select shown**, **Clear all**).
 2. Toggle individual franchises on the cards.

@@ -318,24 +318,31 @@ async function main() {
   }
   await writeJson(path.join(COLLECTIONS, 'anime-franchises-a-z.aiometadata.json'), layoutFile(splitEntries), true);
 
-  // Simple landing page for static hosts
-  const html = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anime Franchises (AniList) — AIOMetadata catalog addon</title>
-<style>body{font:16px/1.55 system-ui,sans-serif;max-width:760px;margin:48px auto;padding:0 20px;color:#1f2430}code{background:#f1f3f7;padding:2px 6px;border-radius:4px}a{color:#3559e0}h1{line-height:1.2}</style>
-</head><body>
-<h1>Anime Franchises (AniList)</h1>
-<p>A static Stremio-compatible catalog addon for AIOMetadata. Each catalog is one anime franchise, with its installments mapped to IMDb IDs.</p>
-<p><strong>Sources:</strong> ${all.length} franchises, ${franchises.reduce((n, f) => n + f.items.length, 0)} mapped installments. Franchise grouping built from the <a href="https://anilist.co">AniList</a> anime relation graph; ID mapping from Fribb's anime-lists.</p>
-<p><a href="picker/"><strong>Open the franchise picker →</strong></a> — choose exactly which franchises to include and download a ready-to-import AIOMetadata collection JSON.</p>
-<p><a href="manifest.json">manifest.json</a></p>
-<p>This addon is meant to be imported through an AIOMetadata collection file. Import one of the JSON files from the <code>collections/</code> folder in AIOMetadata's Collections &amp; Widgets → Import JSON, or use the picker above to make your own.</p>
-</body></html>`;
-  await fs.writeFile(path.join(SITE, 'index.html'), html);
+  // The picker is the site's main page. Copy its static assets to the root;
+  // picker-data.json is already written at the root next to manifest.json.
+  for (const file of ['index.html', 'app.js', 'style.css']) {
+    await fs.copyFile(path.join(PICKER_SRC, file), path.join(SITE, file));
+  }
   await fs.writeFile(path.join(SITE, '.nojekyll'), '');
 
-  // Static picker app: copied as-is next to the generated picker-data.json.
-  await fs.cp(PICKER_SRC, path.join(SITE, 'picker'), { recursive: true });
+  // Old /picker/ links (including shared #ids=... links) redirect to the root.
+  const redirectHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=../">
+  <link rel="canonical" href="../">
+  <title>Anime Franchises Picker</title>
+  <script>location.replace('../' + location.search + location.hash);</script>
+</head>
+<body>
+  <p>This page moved to the <a href="../">Anime Franchises picker</a>.</p>
+</body>
+</html>
+`;
+  await fs.mkdir(path.join(SITE, 'picker'), { recursive: true });
+  await fs.writeFile(path.join(SITE, 'picker', 'index.html'), redirectHtml);
 
   const summary = {
     generatedAt: NOW,

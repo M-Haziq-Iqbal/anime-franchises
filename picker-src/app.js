@@ -46,7 +46,7 @@ function init() {
 }
 
 async function loadData() {
-  const res = await fetch('../picker-data.json', { cache: 'no-store' });
+  const res = await fetch('./picker-data.json', { cache: 'no-store' });
   if (!res.ok) throw new Error(`picker-data.json returned HTTP ${res.status}`);
   const data = await res.json();
   if (!Array.isArray(data.franchises)) throw new Error('picker-data.json has no franchises array');

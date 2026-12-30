@@ -3,104 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>Anime Franchises Picker — AIOMetadata</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <meta http-equiv="refresh" content="0; url=../">
+  <link rel="canonical" href="../">
+  <title>Anime Franchises Picker</title>
+  <script>location.replace('../' + location.search + location.hash);</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <div>
-        <a class="crumb" href="../">← Anime Franchises</a>
-        <h1>Franchise Picker</h1>
-        <p class="lead">Pick the anime franchises you want in your collection. The download is a ready-to-import AIOMetadata collection file.</p>
-      </div>
-      <a class="gh-link" href="https://github.com/M-Haziq-Iqbal/anime-franchises" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </header>
-
-  <div class="wrap layout">
-    <main>
-      <section class="controls" aria-label="Filter franchises">
-        <div class="control search-control">
-          <label for="search">Search</label>
-          <input id="search" type="search" placeholder="Title, year or genre…" autocomplete="off">
-        </div>
-        <div class="control">
-          <label for="genre">Genre</label>
-          <select id="genre"></select>
-        </div>
-        <div class="control">
-          <label for="sort">Sort</label>
-          <select id="sort">
-            <option value="popular">Popularity</option>
-            <option value="title">Title A–Z</option>
-            <option value="items">Most installments</option>
-            <option value="year">Newest</option>
-          </select>
-        </div>
-        <div class="control">
-          <label for="view">Show</label>
-          <select id="view">
-            <option value="all">All franchises</option>
-            <option value="selected">Selected only</option>
-            <option value="unselected">Unselected only</option>
-          </select>
-        </div>
-      </section>
-
-      <div class="list-bar">
-        <div class="presets" role="group" aria-label="Quick selection">
-          <button type="button" class="btn small" id="preset-top100">Top 100</button>
-          <button type="button" class="btn small" id="preset-top250">Top 250</button>
-          <button type="button" class="btn small" id="select-shown">Select shown</button>
-          <button type="button" class="btn small ghost" id="clear-all">Clear all</button>
-        </div>
-        <div class="results-info" id="results-info" aria-live="polite"></div>
-      </div>
-
-      <div id="grid" class="grid"></div>
-      <div id="empty" class="empty" hidden>No franchises match the current filters.</div>
-    </main>
-
-    <aside class="panel" aria-label="Build your collection">
-      <div class="panel-card">
-        <h2>Your collection</h2>
-        <label class="field-label" for="collection-title">Collection title</label>
-        <input id="collection-title" type="text" value="Anime Franchises" maxlength="80" autocomplete="off">
-
-        <div class="count-row">
-          <span class="count-big" id="selected-count">0</span>
-          <span class="count-label">of <span id="total-count">0</span> franchises selected</span>
-        </div>
-        <p class="panel-note" id="panel-note">Select at least one franchise.</p>
-
-        <button type="button" class="btn primary" id="download-btn" disabled>Download collection JSON</button>
-        <button type="button" class="btn" id="copy-btn" disabled>Copy JSON</button>
-
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-
-        <div class="howto">
-          <strong>How to import</strong>
-          <ol>
-            <li>Download or copy the JSON.</li>
-            <li>Open AIOMetadata → <em>Catalogs → Collections → Build → Import JSON</em>.</li>
-            <li>Upload the file, apply the import, then <em>Save</em>.</li>
-            <li>Export to Nuvio or Fusion from AIOMetadata.</li>
-          </ol>
-        </div>
-      </div>
-    </aside>
-  </div>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      Franchise grouping from AniList relation data · IMDb mapping from Fribb's anime-lists · <a href="../manifest.json">manifest.json</a>
-    </div>
-  </footer>
-
-  <noscript><p class="noscript">This picker needs JavaScript enabled.</p></noscript>
+  <p>This page moved to the <a href="../">Anime Franchises picker</a>.</p>
 </body>
 </html>

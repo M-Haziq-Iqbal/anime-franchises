@@ -84,18 +84,6 @@ a:hover {
   gap: 18px;
 }
 
-.crumb {
-  display: inline-block;
-  margin-bottom: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.crumb:hover {
-  color: var(--accent);
-}
-
 h1 {
   margin: 0 0 6px;
   font-size: clamp(26px, 4vw, 38px);
@@ -112,7 +100,7 @@ h1 {
 
 .gh-link {
   flex: none;
-  margin-top: 26px;
+  margin-top: 4px;
   padding: 7px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
