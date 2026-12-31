@@ -13,6 +13,7 @@ const state = {
   collectionTitle: 'Anime Franchises',
   dialogId: null,
   tmdbKey: '',
+  useTmdbBackdrops: true,
   tmdbCache: {},
   tmdbPending: new Set(),
   tmdbQueue: [],
@@ -144,6 +145,7 @@ function savePickerState() {
       view: state.view,
       layout: state.layout,
       collectionTitle: state.collectionTitle,
+      useTmdbBackdrops: state.useTmdbBackdrops,
     }));
   } catch {
     // Private browsing or storage blocked; changes still work for this session.
@@ -190,6 +192,7 @@ function restoreState() {
     if (SORT_VALUES.has(saved.sort)) state.sort = saved.sort;
     if (VIEW_VALUES.has(saved.view)) state.view = saved.view;
     if (saved.layout === 'horizontal' || saved.layout === 'poster') state.layout = saved.layout;
+    if (typeof saved.useTmdbBackdrops === 'boolean') state.useTmdbBackdrops = saved.useTmdbBackdrops;
     if (typeof saved.collectionTitle === 'string' && saved.collectionTitle.trim()) {
       state.collectionTitle = saved.collectionTitle.slice(0, 80);
     }
@@ -267,6 +270,22 @@ function bindEvents() {
 
   $('tmdb-save').addEventListener('click', validateAndSaveTmdbKey);
   $('tmdb-clear').addEventListener('click', forgetTmdbKey);
+  $('tmdb-enabled').addEventListener('change', (event) => {
+    state.useTmdbBackdrops = event.target.checked;
+    if (!state.useTmdbBackdrops) {
+      state.tmdbSession += 1;
+      state.tmdbQueue = [];
+      state.tmdbPending.clear();
+    }
+    savePickerState();
+    if (state.layout === 'horizontal') renderList();
+    setTmdbStatus(
+      state.useTmdbBackdrops
+        ? 'TMDB backdrops enabled. Loading 16:9 backdrops as cards come into view.'
+        : 'TMDB backdrops off. Using AniList banners and covers.',
+      'ok'
+    );
+  });
   $('tmdb-key').addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
       event.preventDefault();
@@ -367,7 +386,9 @@ function resetToPickerHome() {
   state.view = 'all';
   state.layout = 'poster';
   state.collectionTitle = DEFAULT_TITLE;
+  state.useTmdbBackdrops = true;
   applyLayoutUi();
+  updateTmdbToggleUi();
 
   $('search').value = '';
   $('genre').value = 'all';
@@ -504,7 +525,7 @@ function buildCard(f) {
   open.setAttribute('aria-label', `View installments in ${f.title}`);
   open.addEventListener('click', () => openDialog(f.id));
 
-  if (state.layout === 'horizontal' && state.tmdbKey && f.tmdb && !hasTmdbCache(f.tmdb) && !state.tmdbAuthError) {
+  if (state.layout === 'horizontal' && state.useTmdbBackdrops && state.tmdbKey && f.tmdb && !hasTmdbCache(f.tmdb) && !state.tmdbAuthError) {
     card.dataset.tmdbKey = tmdbRefKey(f.tmdb);
   }
 
@@ -742,7 +763,7 @@ function hasTmdbCache(ref) {
 }
 
 function getTmdbBackdrop(f) {
-  if (!state.tmdbKey || !f?.tmdb) return '';
+  if (!state.tmdbKey || !state.useTmdbBackdrops || !f?.tmdb) return '';
   const value = state.tmdbCache[tmdbRefKey(f.tmdb)];
   return typeof value === 'string' ? value : '';
 }
@@ -756,6 +777,13 @@ function setTmdbStatus(message, kind = '') {
   if (!el) return;
   el.textContent = message;
   el.className = `tmdb-status${kind ? ` ${kind}` : ''}`;
+}
+
+function updateTmdbToggleUi() {
+  const toggle = $('tmdb-enabled');
+  if (!toggle) return;
+  toggle.disabled = !state.tmdbKey;
+  toggle.checked = Boolean(state.tmdbKey) && state.useTmdbBackdrops;
 }
 
 function saveTmdbCache() {
@@ -787,10 +815,15 @@ function initTmdb() {
     $('tmdb-remember').checked = true;
     $('tmdb-panel').open = true;
     const count = Object.values(cached).filter((v) => typeof v === 'string').length;
-    setTmdbStatus(`Saved key loaded from this browser${count ? ` (${count} backdrop${count === 1 ? '' : 's'} cached)` : ''}.`, 'ok');
+    if (state.useTmdbBackdrops) {
+      setTmdbStatus(`Saved key loaded from this browser${count ? ` (${count} backdrop${count === 1 ? '' : 's'} cached)` : ''}.`, 'ok');
+    } else {
+      setTmdbStatus('Saved key loaded, but TMDB backdrops are switched off.', 'ok');
+    }
   } else {
     setTmdbStatus('Optional. Without a key, Horizontal mode uses AniList banners.', '');
   }
+  updateTmdbToggleUi();
 }
 
 async function tmdbRequest(path, key = state.tmdbKey) {
@@ -859,23 +892,37 @@ async function validateAndSaveTmdbKey() {
   } catch {
     // Private browsing or storage blocked; the key still works for this session.
   }
+  updateTmdbToggleUi();
   if (state.layout === 'horizontal') {
     renderList();
-    setTmdbStatus('Key saved. Loading 16:9 backdrops as cards come into view.', 'ok');
+    setTmdbStatus(
+      state.useTmdbBackdrops
+        ? 'Key saved. Loading 16:9 backdrops as cards come into view.'
+        : 'Key saved, but TMDB backdrops are switched off.',
+      'ok'
+    );
   } else {
-    setTmdbStatus('Key saved. Switch to Horizontal to load 16:9 backdrops.', 'ok');
+    setTmdbStatus(
+      state.useTmdbBackdrops
+        ? 'Key saved. Switch to Horizontal to load 16:9 backdrops.'
+        : 'Key saved, but TMDB backdrops are switched off.',
+      'ok'
+    );
   }
 }
 
 function forgetTmdbKey() {
   state.tmdbSession += 1;
   state.tmdbKey = '';
+  state.useTmdbBackdrops = true;
   state.tmdbCache = {};
   state.tmdbQueue = [];
   state.tmdbPending.clear();
   state.tmdbAuthError = false;
   $('tmdb-key').value = '';
   $('tmdb-remember').checked = false;
+  updateTmdbToggleUi();
+  savePickerState();
   try {
     localStorage.removeItem(TMDB_KEY_STORAGE);
     localStorage.removeItem(TMDB_CACHE_STORAGE);
@@ -952,7 +999,7 @@ async function fetchTmdbBackdrop(job) {
   const url = pickBestBackdrop(data);
   state.tmdbCache[job.key] = url || null;
   saveTmdbCache();
-  if (url && state.layout === 'horizontal') applyBackdropToCards(job.franchiseId, url);
+  if (url && state.layout === 'horizontal' && state.useTmdbBackdrops) applyBackdropToCards(job.franchiseId, url);
 }
 
 function applyBackdropToCards(franchiseId, url) {
@@ -965,7 +1012,7 @@ function applyBackdropToCards(franchiseId, url) {
 }
 
 function updateTmdbIdleStatus() {
-  if (!state.tmdbKey || state.tmdbAuthError) return;
+  if (!state.tmdbKey || !state.useTmdbBackdrops || state.tmdbAuthError) return;
   if (state.tmdbActive !== 0 || state.tmdbQueue.length > 0) return;
   const count = Object.values(state.tmdbCache).filter((v) => typeof v === 'string').length;
   if (count > 0) {
@@ -986,7 +1033,7 @@ function observeTmdbCards() {
     }, { rootMargin: '400px 0px' });
   }
   tmdbObserver.disconnect();
-  if (state.layout !== 'horizontal' || !state.tmdbKey || state.tmdbAuthError) return;
+  if (state.layout !== 'horizontal' || !state.useTmdbBackdrops || !state.tmdbKey || state.tmdbAuthError) return;
   for (const card of $('grid').querySelectorAll('.card[data-tmdb-key]')) {
     tmdbObserver.observe(card);
   }
