@@ -388,12 +388,10 @@ function buildCard(f) {
   const imageSrc = useBanner ? f.banner : f.cover;
   if (imageSrc) img.src = imageSrc;
   else img.classList.add('missing');
-  if (state.layout === 'horizontal' && !useBanner) img.classList.add('is-cover-fallback');
   let triedCoverFallback = false;
   img.addEventListener('error', () => {
     if (!triedCoverFallback && useBanner && f.cover && img.getAttribute('src') !== f.cover) {
       triedCoverFallback = true;
-      img.classList.add('is-cover-fallback');
       img.src = f.cover;
       return;
     }

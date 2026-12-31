@@ -342,17 +342,10 @@ a:focus-visible,
 
 .grid.is-horizontal {
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  align-items: start;
 }
 
 .grid.is-horizontal .card-cover {
-  aspect-ratio: auto;
-}
-
-.grid.is-horizontal .card-cover.is-cover-fallback {
   aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center 22%;
 }
 
 .grid.is-horizontal .card-title {
