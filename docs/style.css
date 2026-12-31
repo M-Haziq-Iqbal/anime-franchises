@@ -60,6 +60,16 @@ a:hover {
   text-decoration: underline;
 }
 
+.brand-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-link:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
 .wrap {
   width: 100%;
   max-width: 1440px;
@@ -181,6 +191,8 @@ input::placeholder {
 input:focus-visible,
 select:focus-visible,
 button:focus-visible,
+a:focus-visible,
+.brand-link:focus-visible,
 .card:focus-within {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

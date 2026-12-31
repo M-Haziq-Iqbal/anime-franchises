@@ -34,7 +34,7 @@ Open https://m-haziq-iqbal.github.io/anime-franchises/ to build a custom collect
 4. Click **Download collection JSON** (or **Copy JSON**).
 5. Import the downloaded `*.aiometadata.json` file into AIOMetadata the same way as the files in `collections/`.
 
-Everything runs in the browser — there is no backend. The selected franchise IDs are kept in the URL hash (`#ids=16498,235,…`), so you can bookmark or share a selection; opening a shared link restores it. The picker writes the same built-in `aiometadataCollections` layout format, including each chosen folder's embedded catalog blueprint. Collections with more than 100 folders omit the All tab to keep them light.
+Everything runs in the browser — there is no backend. The selected franchise IDs are kept in the URL hash (`#ids=16498,235,…`), so you can bookmark or share a selection; opening a shared link restores it. Clicking the **Anime Franchises** heading resets the picker to its initial state (top 100 selected, default filters, title, and sort). The picker writes the same built-in `aiometadataCollections` layout format, including each chosen folder's embedded catalog blueprint. Collections with more than 100 folders omit the All tab to keep them light.
 
 The current build contains **1,285 franchises**, **2,239 IMDb-mapped catalog titles**, and **5,102 AniList installments** (generated 2026-12-30). 931 franchises have a single catalog card because their seasons share one IMDb series or only one installment maps to IMDb.
 

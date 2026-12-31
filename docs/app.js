@@ -10,6 +10,8 @@ const state = {
   dialogId: null,
 };
 
+const DEFAULT_TITLE = 'Anime Franchises';
+
 const $ = (id) => document.getElementById(id);
 
 function normalize(value) {
@@ -83,6 +85,14 @@ function selectionFromHash() {
   return ids;
 }
 
+function defaultSelection() {
+  const ids = new Set();
+  for (const f of state.franchises) {
+    if (f.rank <= 100) ids.add(f.id);
+  }
+  return ids;
+}
+
 function applyInitialSelection() {
   const fromHash = selectionFromHash();
   if (fromHash) {
@@ -90,9 +100,7 @@ function applyInitialSelection() {
     return;
   }
   // No shared selection in the URL: start with the top 100 ticked.
-  for (const f of state.franchises) {
-    if (f.rank <= 100) state.selected.add(f.id);
-  }
+  state.selected = defaultSelection();
 }
 
 function populateGenres() {
@@ -150,6 +158,12 @@ function bindEvents() {
 
   $('collection-title').addEventListener('input', () => clearStatus());
 
+  $('home-link').addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+    event.preventDefault();
+    resetToPickerHome();
+  });
+
   $('dialog-close').addEventListener('click', closeDialog);
   $('dialog-done').addEventListener('click', closeDialog);
   $('dialog-toggle').addEventListener('click', () => {
@@ -181,6 +195,34 @@ function bindEvents() {
 function setSelection(ids) {
   state.selected = new Set(ids);
   afterSelectionChange();
+}
+
+function resetToPickerHome() {
+  if (!state.data) {
+    window.location.href = './';
+    return;
+  }
+  closeDialog();
+  state.dialogId = null;
+  document.body.classList.remove('dialog-open');
+
+  state.selected = defaultSelection();
+  state.query = '';
+  state.genre = 'all';
+  state.sort = 'popular';
+  state.view = 'all';
+
+  $('search').value = '';
+  $('genre').value = 'all';
+  $('sort').value = 'popular';
+  $('view').value = 'all';
+  $('collection-title').value = DEFAULT_TITLE;
+
+  clearStatus();
+  updateHash();
+  renderList();
+  updateSummary();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function afterSelectionChange() {
