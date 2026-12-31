@@ -213,6 +213,50 @@ a:focus-visible,
   gap: 8px;
 }
 
+.list-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.layout-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+}
+
+.layout-btn {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.layout-btn:hover {
+  color: var(--text);
+}
+
+.layout-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .layout-btn.active {
+    color: #0b1020;
+  }
+}
+
 .results-info {
   color: var(--muted);
   font-size: 13px;
@@ -294,6 +338,18 @@ a:focus-visible,
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
   gap: 14px;
+}
+
+.grid.is-horizontal {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.grid.is-horizontal .card-cover {
+  aspect-ratio: 16 / 9;
+}
+
+.grid.is-horizontal .card-title {
+  min-height: 0;
 }
 
 .card {
@@ -873,6 +929,10 @@ body.dialog-open {
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 10px;
+  }
+
+  .grid.is-horizontal {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   }
 
   .list-bar {

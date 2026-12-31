@@ -6,6 +6,7 @@
   "description": "Static Stremio catalog addon and AIOMetadata collection layouts for anime franchises grouped from AniList relation data.",
   "scripts": {
     "scrape": "node scripts/scrape-anilist.mjs",
+    "banners": "node scripts/fetch-banners.mjs",
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
     "validate": "node scripts/validate.mjs"

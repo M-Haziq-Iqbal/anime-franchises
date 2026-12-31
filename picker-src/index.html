@@ -80,7 +80,13 @@
           <button type="button" class="btn small" id="select-shown">Select shown</button>
           <button type="button" class="btn small ghost" id="clear-all">Clear all</button>
         </div>
-        <div class="results-info" id="results-info" aria-live="polite"></div>
+        <div class="list-tools">
+          <div class="layout-toggle" role="group" aria-label="Poster shape">
+            <button type="button" class="layout-btn active" id="layout-poster" aria-pressed="true" title="Vertical posters">Poster</button>
+            <button type="button" class="layout-btn" id="layout-horizontal" aria-pressed="false" title="Horizontal posters">Horizontal</button>
+          </div>
+          <div class="results-info" id="results-info" aria-live="polite"></div>
+        </div>
       </div>
 
       <div id="grid" class="grid"></div>

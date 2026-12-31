@@ -34,7 +34,7 @@ Open https://m-haziq-iqbal.github.io/anime-franchises/ to build a custom collect
 4. Click **Download collection JSON** (or **Copy JSON**).
 5. Import the downloaded `*.aiometadata.json` file into AIOMetadata the same way as the files in `collections/`.
 
-Everything runs in the browser — there is no backend. The selected franchise IDs are kept in the URL hash (`#ids=16498,235,…`), so you can bookmark or share a selection; opening a shared link restores it. Clicking the **Anime Franchises** heading resets the picker to its initial state (top 100 selected, default filters, title, and sort). The picker writes the same built-in `aiometadataCollections` layout format, including each chosen folder's embedded catalog blueprint. Collections with more than 100 folders omit the All tab to keep them light.
+Use the **Poster / Horizontal** switch in the list bar to change the card shape: **Poster** shows vertical cover art, while **Horizontal** uses wide AniList banner art (falling back to the cover when no banner exists). Everything runs in the browser — there is no backend. The selected franchise IDs are kept in the URL hash (`#ids=16498,235,…`), so you can bookmark or share a selection; opening a shared link restores it. Clicking the **Anime Franchises** heading resets the picker to its initial state (top 100 selected, default filters, title, and sort). The picker writes the same built-in `aiometadataCollections` layout format, including each chosen folder's embedded catalog blueprint. Collections with more than 100 folders omit the All tab to keep them light.
 
 The current build contains **1,285 franchises**, **2,239 IMDb-mapped catalog entries**, and **5,102 AniList installments** (generated 2026-12-30). 931 franchises have a single catalog entry because their seasons share one IMDb series or only one installment maps to IMDb.
 
@@ -70,6 +70,9 @@ AIOMetadata's outbound guard blocks private/loopback addresses by default. Add `
 # Fetch/refresh AniList pages (cached in data/anilist-pages, resumes where it left off)
 node scripts/scrape-anilist.mjs
 
+# Fetch AniList banner images for the picker's horizontal poster layout
+node scripts/fetch-banners.mjs
+
 # Build catalog JSON and collection files for a host
 node scripts/build.mjs --base-url https://m-haziq-iqbal.github.io/anime-franchises
 
@@ -77,7 +80,7 @@ node scripts/build.mjs --base-url https://m-haziq-iqbal.github.io/anime-franchis
 node scripts/validate.mjs
 ```
 
-The AniList scrape only needs plain Node.js (v18+ for built-in `fetch`). It writes `data/franchises.json`, which `build.mjs` turns into the static addon and AIOMetadata layout files.
+The AniList scrape only needs plain Node.js (v18+ for built-in `fetch`). It writes `data/franchises.json`; `fetch-banners.mjs` caches `data/banners.json`; `build.mjs` turns them into the static addon, picker data, and AIOMetadata layout files.
 
 ## Publishing (GitHub Pages)
 

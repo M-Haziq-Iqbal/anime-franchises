@@ -9,6 +9,7 @@ const state = {
   installmentsFilter: 'any',
   sort: 'popular',
   view: 'all',
+  layout: 'poster',
   dialogId: null,
 };
 
@@ -64,6 +65,7 @@ async function loadData() {
   applyInitialSelection();
 
   $('total-count').textContent = String(state.franchises.length);
+  applyLayoutUi();
   renderList();
   updateSummary();
   updateHash();
@@ -163,6 +165,9 @@ function bindEvents() {
   });
   $('clear-all').addEventListener('click', () => setSelection([]));
 
+  $('layout-poster').addEventListener('click', () => setLayout('poster'));
+  $('layout-horizontal').addEventListener('click', () => setLayout('horizontal'));
+
   $('download-btn').addEventListener('click', downloadCollection);
   $('copy-btn').addEventListener('click', copyCollection);
 
@@ -207,6 +212,23 @@ function setSelection(ids) {
   afterSelectionChange();
 }
 
+function applyLayoutUi() {
+  const horizontal = state.layout === 'horizontal';
+  $('grid').classList.toggle('is-horizontal', horizontal);
+  const posterBtn = $('layout-poster');
+  const horizontalBtn = $('layout-horizontal');
+  posterBtn.classList.toggle('active', !horizontal);
+  horizontalBtn.classList.toggle('active', horizontal);
+  posterBtn.setAttribute('aria-pressed', String(!horizontal));
+  horizontalBtn.setAttribute('aria-pressed', String(horizontal));
+}
+
+function setLayout(layout) {
+  state.layout = layout === 'horizontal' ? 'horizontal' : 'poster';
+  applyLayoutUi();
+  renderList();
+}
+
 function resetToPickerHome() {
   if (!state.data) {
     window.location.href = './';
@@ -223,6 +245,8 @@ function resetToPickerHome() {
   state.installmentsFilter = 'any';
   state.sort = 'popular';
   state.view = 'all';
+  state.layout = 'poster';
+  applyLayoutUi();
 
   $('search').value = '';
   $('genre').value = 'all';
@@ -360,9 +384,19 @@ function buildCard(f) {
   img.loading = 'lazy';
   img.decoding = 'async';
   img.alt = '';
-  if (f.cover) img.src = f.cover;
+  const useBanner = state.layout === 'horizontal' && Boolean(f.banner);
+  const imageSrc = useBanner ? f.banner : f.cover;
+  if (imageSrc) img.src = imageSrc;
   else img.classList.add('missing');
-  img.addEventListener('error', () => img.classList.add('missing'));
+  let triedCoverFallback = false;
+  img.addEventListener('error', () => {
+    if (!triedCoverFallback && useBanner && f.cover && img.getAttribute('src') !== f.cover) {
+      triedCoverFallback = true;
+      img.src = f.cover;
+      return;
+    }
+    img.classList.add('missing');
+  });
 
   const body = document.createElement('span');
   body.className = 'card-body';

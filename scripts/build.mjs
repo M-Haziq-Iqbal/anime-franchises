@@ -164,6 +164,12 @@ function layoutFile(entries) {
 
 async function main() {
   const franchises = await readJson(path.join(DATA, 'franchises.json'));
+  let banners = {};
+  try {
+    banners = JSON.parse(await fs.readFile(path.join(DATA, 'banners.json'), 'utf8'));
+  } catch {
+    banners = {};
+  }
   const byFavorites = [...franchises].sort((a, b) => (b.favorites || 0) - (a.favorites || 0) || a.title.localeCompare(b.title));
   const byAlphabet = [...franchises].sort((a, b) => a.title.localeCompare(b.title));
   const genresById = new Map(franchises.map((f) => [f.id, genreList(f)]));
@@ -227,6 +233,7 @@ async function main() {
       installmentCount: franchise.installmentCount ?? franchise.installments?.length ?? franchise.items.length,
       genres,
       cover: largePoster(franchise.items[0]?.poster || ''),
+      banner: banners[franchise.id] || null,
       rank: index + 1,
       catalogId: aiometadataId(franchise),
       sourceUrl: catalogUrl(franchise),
