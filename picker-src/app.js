@@ -1532,29 +1532,35 @@ function buildLayout() {
     .filter((f) => state.selected.has(f.id))
     .sort((a, b) => a.rank - b.rank);
 
-  const folders = chosen.map((f) => ({
-    id: `folder-${f.id}`,
-    title: f.title,
-    shape: 'POSTER',
-    hideTitle: false,
-    coverImageUrl: getActivePoster(f) || f.cover || '',
-    coverEmoji: '',
-    focusGifUrl: '',
-    focusGifEnabled: true,
-    heroBackdropUrl: getActiveHeroBackdrop(f) || '',
-    heroVideoUrl: '',
-    titleLogoUrl: getActiveLogo(f) || '',
-    sources: [
-      {
-        catalogId: f.catalogId,
-        type: 'anime',
-        name: f.title,
-        genre: 'None',
-        baseType: 'anime',
-        aiometadata: { version: 1, catalog: f.blueprint },
-      },
-    ],
-  }));
+  const horizontal = state.layout === 'horizontal';
+  const folders = chosen.map((f) => {
+    const wideArt = getActiveHeroBackdrop(f) || '';
+    return {
+      id: `folder-${f.id}`,
+      title: f.title,
+      shape: horizontal ? 'LANDSCAPE' : 'POSTER',
+      hideTitle: false,
+      coverImageUrl: horizontal
+        ? (wideArt || f.cover || '')
+        : (getActivePoster(f) || f.cover || ''),
+      coverEmoji: '',
+      focusGifUrl: '',
+      focusGifEnabled: true,
+      heroBackdropUrl: wideArt,
+      heroVideoUrl: '',
+      titleLogoUrl: getActiveLogo(f) || '',
+      sources: [
+        {
+          catalogId: f.catalogId,
+          type: 'anime',
+          name: f.title,
+          genre: 'None',
+          baseType: 'anime',
+          aiometadata: { version: 1, catalog: f.blueprint },
+        },
+      ],
+    };
+  });
 
   return {
     exportType: 'aiometadataCollections',
