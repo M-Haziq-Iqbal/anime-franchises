@@ -110,19 +110,40 @@
 
         <p class="status" id="status" role="status" aria-live="polite"></p>
 
-        <details class="tmdb-panel" id="tmdb-panel">
-          <summary>TMDB artwork <span class="tmdb-optional">optional</span></summary>
+        <details class="tmdb-panel" id="artwork-panel">
+          <summary>Artwork <span class="tmdb-optional">BYOK optional</span></summary>
           <div class="tmdb-body">
-            <p class="tmdb-note">Load TMDB portrait posters for <strong>Poster</strong> mode, 16:9 backdrops for <strong>Horizontal</strong> mode, and title logos for downloaded collection folders with your own TMDB key. The key stays in this browser and is never added to the downloaded collection.</p>
-            <label class="field-label" for="tmdb-key">TMDB v3 key or v4 read token</label>
-            <input id="tmdb-key" type="password" placeholder="Paste key or token" autocomplete="off" spellcheck="false" autocapitalize="off">
-            <label class="tmdb-toggle" for="tmdb-enabled"><input type="checkbox" id="tmdb-enabled" disabled> Use TMDB posters &amp; backdrops</label>
-            <label class="tmdb-remember"><input type="checkbox" id="tmdb-remember"> Remember on this device</label>
-            <div class="tmdb-actions">
-              <button type="button" class="btn small primary" id="tmdb-save">Save key</button>
-              <button type="button" class="btn small ghost" id="tmdb-clear">Forget</button>
+            <p class="tmdb-note">Choose one artwork source. Keys stay in this browser, are sent only to that provider, and are never added to the downloaded collection.</p>
+            <div class="art-source" role="radiogroup" aria-label="Artwork source">
+              <label><input type="radio" name="artwork-source" id="art-source-anilist" value="anilist"> AniList</label>
+              <label><input type="radio" name="artwork-source" id="art-source-tmdb" value="tmdb"> TMDB</label>
+              <label><input type="radio" name="artwork-source" id="art-source-tvdb" value="tvdb"> TVDB</label>
             </div>
-            <p class="tmdb-status" id="tmdb-status" role="status" aria-live="polite"></p>
+            <p class="tmdb-status" id="art-source-note" role="status" aria-live="polite"></p>
+
+            <div id="tmdb-fields" class="art-fields" hidden>
+              <label class="field-label" for="tmdb-key">TMDB v3 key or v4 read token</label>
+              <input id="tmdb-key" type="password" placeholder="Paste key or token" autocomplete="off" spellcheck="false" autocapitalize="off">
+              <label class="tmdb-remember"><input type="checkbox" id="tmdb-remember"> Remember on this device</label>
+              <div class="tmdb-actions">
+                <button type="button" class="btn small primary" id="tmdb-save">Save key</button>
+                <button type="button" class="btn small ghost" id="tmdb-clear">Forget</button>
+              </div>
+              <p class="tmdb-status" id="tmdb-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <div id="tvdb-fields" class="art-fields" hidden>
+              <label class="field-label" for="tvdb-key">TVDB v4 API key</label>
+              <input id="tvdb-key" type="password" placeholder="Paste TVDB API key" autocomplete="off" spellcheck="false" autocapitalize="off">
+              <label class="field-label field-label-secondary" for="tvdb-pin">Subscriber PIN <span class="field-hint">optional</span></label>
+              <input id="tvdb-pin" type="password" placeholder="Only if your TVDB key needs one" autocomplete="off" spellcheck="false" autocapitalize="off">
+              <label class="tmdb-remember"><input type="checkbox" id="tvdb-remember"> Remember on this device</label>
+              <div class="tmdb-actions">
+                <button type="button" class="btn small primary" id="tvdb-save">Save key</button>
+                <button type="button" class="btn small ghost" id="tvdb-clear">Forget</button>
+              </div>
+              <p class="tmdb-status" id="tvdb-status" role="status" aria-live="polite"></p>
+            </div>
           </div>
         </details>
 

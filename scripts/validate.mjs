@@ -173,6 +173,9 @@ try {
       if (f.tmdb && (!['tv', 'movie'].includes(f.tmdb.type) || !Number.isFinite(f.tmdb.id))) {
         fail(`picker-data.json invalid tmdb ref: ${f.title}`);
       }
+      if (f.tvdb != null && (!Number.isFinite(f.tvdb) || f.tvdb <= 0)) {
+        fail(`picker-data.json invalid tvdb ref: ${f.title}`);
+      }
       if (!Array.isArray(f.titles) || f.titles.length !== f.installmentCount) {
         fail(`picker-data.json titles count mismatch: ${f.title}`);
       } else {

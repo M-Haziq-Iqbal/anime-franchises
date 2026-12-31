@@ -150,6 +150,11 @@ function normalizeTmdb(value) {
   return null;
 }
 
+function normalizeTvdb(value) {
+  const id = Number(value);
+  return Number.isFinite(id) && id > 0 ? id : null;
+}
+
 function titleOf(node) {
   return node?.title?.english || node?.title?.romaji || node?.title?.native || `Anime #${node?.id}`;
 }
@@ -202,6 +207,7 @@ async function main() {
       malId: row.mal_id ?? null,
       anilistId: row.anilist_id ?? null,
       tmdb: row.themoviedb_id || null,
+      tvdb: normalizeTvdb(row.tvdb_id),
     };
     if (row.anilist_id != null) {
       if (!byAnilist.has(row.anilist_id)) byAnilist.set(row.anilist_id, []);
@@ -443,6 +449,7 @@ async function main() {
           genres: node.genres || [],
           popularity: node.popularity || 0,
           tmdb: normalizeTmdb(mapping.tmdb),
+          tvdb: normalizeTvdb(mapping.tvdb),
         };
       })
       .sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || b.popularity - a.popularity);
@@ -517,6 +524,7 @@ async function main() {
     const favourites = members.reduce((n, m) => n + (m.favourites || 0), 0);
     const mainDate = dateOf(main);
     const tmdb = normalizeTmdb(mappingByNode.get(main.id)?.tmdb) || mapped.map((item) => item.tmdb).find(Boolean) || null;
+    const tvdb = normalizeTvdb(mappingByNode.get(main.id)?.tvdb) || mapped.map((item) => item.tvdb).find(Boolean) || null;
 
     records.push({
       id: main.id,
@@ -529,6 +537,7 @@ async function main() {
       mainFormat: main.format || '',
       year: mainDate.y === 9999 ? null : mainDate.y,
       tmdb,
+      tvdb,
       totalEntries: members.length,
       itemCount: mapped.length,
       installmentCount: installments.length,
