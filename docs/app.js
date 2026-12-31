@@ -10,6 +10,7 @@ const state = {
   sort: 'popular',
   view: 'all',
   layout: 'poster',
+  collectionTitle: 'Anime Franchises',
   dialogId: null,
   tmdbKey: '',
   tmdbCache: {},
@@ -21,12 +22,18 @@ const state = {
 };
 
 const DEFAULT_TITLE = 'Anime Franchises';
+const PICKER_STATE_STORAGE = 'animeFranchises.pickerState.v1';
+const TITLES_FILTER_VALUES = new Set(['any', '1', '2+', '3+', '5+', '10+']);
+const INSTALLMENTS_FILTER_VALUES = new Set(['any', '3+', '5+', '10+', '20+', '50+']);
+const SORT_VALUES = new Set(['popular', 'title', 'entries', 'items', 'year']);
+const VIEW_VALUES = new Set(['all', 'selected', 'unselected']);
 const TMDB_KEY_STORAGE = 'animeFranchises.tmdbKey.v1';
 const TMDB_CACHE_STORAGE = 'animeFranchises.tmdbBackdrops.v1';
 const TMDB_API = 'https://api.themoviedb.org/3';
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p/w780';
 const TMDB_MAX_CONCURRENCY = 4;
 let tmdbObserver = null;
+let pickerSaveTimer = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -75,7 +82,7 @@ async function loadData() {
   state.byId = new Map(state.franchises.map((f) => [f.id, f]));
 
   populateGenres();
-  applyInitialSelection();
+  restoreState();
   initTmdb();
 
   $('total-count').textContent = String(state.franchises.length);
@@ -111,14 +118,84 @@ function defaultSelection() {
   return ids;
 }
 
-function applyInitialSelection() {
+function loadPickerState() {
+  try {
+    const raw = localStorage.getItem(PICKER_STATE_STORAGE);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || parsed.version !== 1) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function savePickerState() {
+  if (!state.data) return;
+  try {
+    localStorage.setItem(PICKER_STATE_STORAGE, JSON.stringify({
+      version: 1,
+      selected: [...state.selected].sort((a, b) => a - b),
+      query: state.query,
+      genre: state.genre,
+      titlesFilter: state.titlesFilter,
+      installmentsFilter: state.installmentsFilter,
+      sort: state.sort,
+      view: state.view,
+      layout: state.layout,
+      collectionTitle: state.collectionTitle,
+    }));
+  } catch {
+    // Private browsing or storage blocked; changes still work for this session.
+  }
+}
+
+function scheduleSavePickerState() {
+  if (pickerSaveTimer) clearTimeout(pickerSaveTimer);
+  pickerSaveTimer = setTimeout(() => {
+    pickerSaveTimer = null;
+    savePickerState();
+  }, 120);
+}
+
+function syncControlsFromState() {
+  $('search').value = state.query;
+  $('genre').value = state.genre;
+  $('titles-filter').value = state.titlesFilter;
+  $('installments-filter').value = state.installmentsFilter;
+  $('sort').value = state.sort;
+  $('view').value = state.view;
+  $('collection-title').value = state.collectionTitle;
+}
+
+function restoreState() {
+  const saved = loadPickerState();
   const fromHash = selectionFromHash();
+  let hasSelection = false;
+
   if (fromHash) {
     state.selected = fromHash;
-    return;
+    hasSelection = true;
   }
-  // No shared selection in the URL: start with the top 100 ticked.
-  state.selected = defaultSelection();
+  if (saved) {
+    if (!fromHash && Array.isArray(saved.selected)) {
+      state.selected = new Set(saved.selected.map(Number).filter((id) => state.byId.has(id)));
+      hasSelection = true;
+    }
+    if (typeof saved.query === 'string') state.query = saved.query;
+    const genres = new Set([...$('genre').options].map((option) => option.value));
+    if (genres.has(saved.genre)) state.genre = saved.genre;
+    if (TITLES_FILTER_VALUES.has(saved.titlesFilter)) state.titlesFilter = saved.titlesFilter;
+    if (INSTALLMENTS_FILTER_VALUES.has(saved.installmentsFilter)) state.installmentsFilter = saved.installmentsFilter;
+    if (SORT_VALUES.has(saved.sort)) state.sort = saved.sort;
+    if (VIEW_VALUES.has(saved.view)) state.view = saved.view;
+    if (saved.layout === 'horizontal' || saved.layout === 'poster') state.layout = saved.layout;
+    if (typeof saved.collectionTitle === 'string' && saved.collectionTitle.trim()) {
+      state.collectionTitle = saved.collectionTitle.slice(0, 80);
+    }
+  }
+  if (!hasSelection) state.selected = defaultSelection();
+  syncControlsFromState();
 }
 
 function populateGenres() {
@@ -145,26 +222,32 @@ function bindEvents() {
   $('search').addEventListener('input', (event) => {
     state.query = event.target.value;
     renderList();
+    scheduleSavePickerState();
   });
   $('genre').addEventListener('change', (event) => {
     state.genre = event.target.value;
     renderList();
+    savePickerState();
   });
   $('titles-filter').addEventListener('change', (event) => {
     state.titlesFilter = event.target.value;
     renderList();
+    savePickerState();
   });
   $('installments-filter').addEventListener('change', (event) => {
     state.installmentsFilter = event.target.value;
     renderList();
+    savePickerState();
   });
   $('sort').addEventListener('change', (event) => {
     state.sort = event.target.value;
     renderList();
+    savePickerState();
   });
   $('view').addEventListener('change', (event) => {
     state.view = event.target.value;
     renderList();
+    savePickerState();
   });
 
   $('preset-top100').addEventListener('click', () => {
@@ -194,7 +277,19 @@ function bindEvents() {
   $('download-btn').addEventListener('click', downloadCollection);
   $('copy-btn').addEventListener('click', copyCollection);
 
-  $('collection-title').addEventListener('input', () => clearStatus());
+  $('collection-title').addEventListener('input', (event) => {
+    state.collectionTitle = event.target.value;
+    clearStatus();
+    scheduleSavePickerState();
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (pickerSaveTimer) {
+      clearTimeout(pickerSaveTimer);
+      pickerSaveTimer = null;
+    }
+    savePickerState();
+  });
 
   $('home-link').addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
@@ -227,6 +322,7 @@ function bindEvents() {
     renderList();
     updateSummary();
     if (state.dialogId != null) updateDialogToggle();
+    savePickerState();
   });
 }
 
@@ -250,6 +346,7 @@ function setLayout(layout) {
   state.layout = layout === 'horizontal' ? 'horizontal' : 'poster';
   applyLayoutUi();
   renderList();
+  savePickerState();
 }
 
 function resetToPickerHome() {
@@ -269,6 +366,7 @@ function resetToPickerHome() {
   state.sort = 'popular';
   state.view = 'all';
   state.layout = 'poster';
+  state.collectionTitle = DEFAULT_TITLE;
   applyLayoutUi();
 
   $('search').value = '';
@@ -283,6 +381,7 @@ function resetToPickerHome() {
   updateHash();
   renderList();
   updateSummary();
+  savePickerState();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -291,6 +390,7 @@ function afterSelectionChange() {
   updateHash();
   renderList();
   updateSummary();
+  savePickerState();
   if (state.dialogId != null) updateDialogToggle();
 }
 
@@ -368,6 +468,7 @@ function setFranchiseSelected(id, checked) {
   clearStatus();
   updateHash();
   updateSummary();
+  savePickerState();
   if (state.dialogId === id) updateDialogToggle();
   if (state.view !== 'all') renderList();
 }
