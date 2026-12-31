@@ -170,6 +170,9 @@ try {
       if (!f.sourceUrl.startsWith(`${BASE_URL}/`)) {
         fail(`picker-data.json sourceUrl does not start with base URL: ${f.title}`);
       }
+      if (f.tmdb && (!['tv', 'movie'].includes(f.tmdb.type) || !Number.isFinite(f.tmdb.id))) {
+        fail(`picker-data.json invalid tmdb ref: ${f.title}`);
+      }
       if (!Array.isArray(f.titles) || f.titles.length !== f.installmentCount) {
         fail(`picker-data.json titles count mismatch: ${f.title}`);
       } else {

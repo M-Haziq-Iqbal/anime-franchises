@@ -141,6 +141,15 @@ function dateOf(node) {
   return { y, m, d: day, key: `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}` };
 }
 
+function normalizeTmdb(value) {
+  if (!value || typeof value !== 'object') return null;
+  const tv = Number(value.tv ?? 0);
+  if (Number.isFinite(tv) && tv > 0) return { type: 'tv', id: tv };
+  const movie = Number(value.movie ?? 0);
+  if (Number.isFinite(movie) && movie > 0) return { type: 'movie', id: movie };
+  return null;
+}
+
 function titleOf(node) {
   return node?.title?.english || node?.title?.romaji || node?.title?.native || `Anime #${node?.id}`;
 }
@@ -187,7 +196,13 @@ async function main() {
   for (const row of fribb) {
     const imdbId = firstImdb(row.imdb_id);
     if (!imdbId) continue;
-    const slim = { imdbId, type: row.type || '', malId: row.mal_id ?? null, anilistId: row.anilist_id ?? null };
+    const slim = {
+      imdbId,
+      type: row.type || '',
+      malId: row.mal_id ?? null,
+      anilistId: row.anilist_id ?? null,
+      tmdb: row.themoviedb_id || null,
+    };
     if (row.anilist_id != null) {
       if (!byAnilist.has(row.anilist_id)) byAnilist.set(row.anilist_id, []);
       byAnilist.get(row.anilist_id).push(slim);
@@ -427,6 +442,7 @@ async function main() {
           poster: node.coverImage?.extraLarge || node.coverImage?.large || '',
           genres: node.genres || [],
           popularity: node.popularity || 0,
+          tmdb: normalizeTmdb(mapping.tmdb),
         };
       })
       .sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || b.popularity - a.popularity);
@@ -500,6 +516,7 @@ async function main() {
     const popularity = members.reduce((n, m) => n + (m.popularity || 0), 0);
     const favourites = members.reduce((n, m) => n + (m.favourites || 0), 0);
     const mainDate = dateOf(main);
+    const tmdb = normalizeTmdb(mappingByNode.get(main.id)?.tmdb) || mapped.map((item) => item.tmdb).find(Boolean) || null;
 
     records.push({
       id: main.id,
@@ -511,6 +528,7 @@ async function main() {
       mainAnilistId: main.id,
       mainFormat: main.format || '',
       year: mainDate.y === 9999 ? null : mainDate.y,
+      tmdb,
       totalEntries: members.length,
       itemCount: mapped.length,
       installmentCount: installments.length,

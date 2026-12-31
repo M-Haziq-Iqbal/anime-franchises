@@ -11,9 +11,22 @@ const state = {
   view: 'all',
   layout: 'poster',
   dialogId: null,
+  tmdbKey: '',
+  tmdbCache: {},
+  tmdbPending: new Set(),
+  tmdbQueue: [],
+  tmdbActive: 0,
+  tmdbSession: 0,
+  tmdbAuthError: false,
 };
 
 const DEFAULT_TITLE = 'Anime Franchises';
+const TMDB_KEY_STORAGE = 'animeFranchises.tmdbKey.v1';
+const TMDB_CACHE_STORAGE = 'animeFranchises.tmdbBackdrops.v1';
+const TMDB_API = 'https://api.themoviedb.org/3';
+const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p/w780';
+const TMDB_MAX_CONCURRENCY = 4;
+let tmdbObserver = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -63,6 +76,7 @@ async function loadData() {
 
   populateGenres();
   applyInitialSelection();
+  initTmdb();
 
   $('total-count').textContent = String(state.franchises.length);
   applyLayoutUi();
@@ -167,6 +181,15 @@ function bindEvents() {
 
   $('layout-poster').addEventListener('click', () => setLayout('poster'));
   $('layout-horizontal').addEventListener('click', () => setLayout('horizontal'));
+
+  $('tmdb-save').addEventListener('click', validateAndSaveTmdbKey);
+  $('tmdb-clear').addEventListener('click', forgetTmdbKey);
+  $('tmdb-key').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      validateAndSaveTmdbKey();
+    }
+  });
 
   $('download-btn').addEventListener('click', downloadCollection);
   $('copy-btn').addEventListener('click', copyCollection);
@@ -315,6 +338,7 @@ function renderList() {
 
   for (const f of filtered) fragment.append(buildCard(f));
   grid.replaceChildren(fragment);
+  observeTmdbCards();
 
   const total = state.franchises.length;
   grid.hidden = filtered.length === 0;
@@ -379,20 +403,33 @@ function buildCard(f) {
   open.setAttribute('aria-label', `View installments in ${f.title}`);
   open.addEventListener('click', () => openDialog(f.id));
 
+  if (state.layout === 'horizontal' && state.tmdbKey && f.tmdb && !hasTmdbCache(f.tmdb) && !state.tmdbAuthError) {
+    card.dataset.tmdbKey = tmdbRefKey(f.tmdb);
+  }
+
   const img = document.createElement('img');
   img.className = 'card-cover';
   img.loading = 'lazy';
   img.decoding = 'async';
   img.alt = '';
-  const useBanner = state.layout === 'horizontal' && Boolean(f.banner);
-  const imageSrc = useBanner ? f.banner : f.cover;
+  const horizontal = state.layout === 'horizontal';
+  const tmdbUrl = horizontal ? getTmdbBackdrop(f) : '';
+  const bannerUrl = horizontal ? (f.banner || '') : '';
+  const fallbackImage = horizontal ? (bannerUrl || f.cover || '') : '';
+  const imageSrc = horizontal ? (tmdbUrl || fallbackImage) : (f.cover || '');
   if (imageSrc) img.src = imageSrc;
   else img.classList.add('missing');
-  let triedCoverFallback = false;
+  const fallbackChain = horizontal
+    ? [f.banner, f.cover].filter((url, index, list) => url && list.indexOf(url) === index)
+    : [];
+  const triedSources = new Set();
   img.addEventListener('error', () => {
-    if (!triedCoverFallback && useBanner && f.cover && img.getAttribute('src') !== f.cover) {
-      triedCoverFallback = true;
-      img.src = f.cover;
+    const current = img.getAttribute('src');
+    triedSources.add(current);
+    const next = fallbackChain.find((url) => !triedSources.has(url));
+    if (horizontal && next) {
+      triedSources.add(next);
+      img.src = next;
       return;
     }
     img.classList.add('missing');
@@ -595,6 +632,265 @@ function updateDialogToggle() {
   button.setAttribute('aria-pressed', selected ? 'true' : 'false');
 }
 
+function tmdbRefKey(ref) {
+  return `${ref.type}:${ref.id}`;
+}
+
+function hasTmdbCache(ref) {
+  return Object.prototype.hasOwnProperty.call(state.tmdbCache, tmdbRefKey(ref));
+}
+
+function getTmdbBackdrop(f) {
+  if (!state.tmdbKey || !f?.tmdb) return '';
+  const value = state.tmdbCache[tmdbRefKey(f.tmdb)];
+  return typeof value === 'string' ? value : '';
+}
+
+function isTmdbJwt(key) {
+  return String(key).startsWith('eyJ');
+}
+
+function setTmdbStatus(message, kind = '') {
+  const el = $('tmdb-status');
+  if (!el) return;
+  el.textContent = message;
+  el.className = `tmdb-status${kind ? ` ${kind}` : ''}`;
+}
+
+function saveTmdbCache() {
+  try {
+    localStorage.setItem(TMDB_CACHE_STORAGE, JSON.stringify(state.tmdbCache));
+  } catch {
+    // Storage can be full or blocked; the cache still works in memory.
+  }
+}
+
+function initTmdb() {
+  let savedKey = '';
+  let cached = {};
+  try {
+    savedKey = localStorage.getItem(TMDB_KEY_STORAGE) || '';
+    const raw = localStorage.getItem(TMDB_CACHE_STORAGE);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) cached = parsed;
+    }
+  } catch {
+    savedKey = '';
+    cached = {};
+  }
+  state.tmdbCache = cached;
+  if (savedKey) {
+    state.tmdbKey = savedKey;
+    $('tmdb-key').value = savedKey;
+    $('tmdb-remember').checked = true;
+    $('tmdb-panel').open = true;
+    const count = Object.values(cached).filter((v) => typeof v === 'string').length;
+    setTmdbStatus(`Saved key loaded from this browser${count ? ` (${count} backdrop${count === 1 ? '' : 's'} cached)` : ''}.`, 'ok');
+  } else {
+    setTmdbStatus('Optional. Without a key, Horizontal mode uses AniList banners.', '');
+  }
+}
+
+async function tmdbRequest(path, key = state.tmdbKey) {
+  const url = new URL(`${TMDB_API}${path}`);
+  const headers = { accept: 'application/json' };
+  if (isTmdbJwt(key)) headers.Authorization = `Bearer ${key}`;
+  else url.searchParams.set('api_key', key);
+  let res;
+  try {
+    res = await fetch(url.toString(), { headers });
+  } catch {
+    const err = new Error('TMDB network error');
+    err.network = true;
+    throw err;
+  }
+  if (res.status === 401 || res.status === 403) {
+    const err = new Error('TMDB authentication failed');
+    err.auth = true;
+    throw err;
+  }
+  if (!res.ok) {
+    const err = new Error(`TMDB HTTP ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return res.json();
+}
+
+async function validateAndSaveTmdbKey() {
+  const input = $('tmdb-key');
+  const button = $('tmdb-save');
+  const key = input.value.trim();
+  if (!key) {
+    setTmdbStatus('Enter a TMDB key, or use Forget to clear the saved one.', 'error');
+    return;
+  }
+  const remember = $('tmdb-remember').checked;
+  const previousLabel = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Checking...';
+  setTmdbStatus('Checking key with TMDB...');
+  try {
+    await tmdbRequest('/configuration', key);
+  } catch (err) {
+    button.disabled = false;
+    button.textContent = previousLabel;
+    if (err && err.auth) {
+      setTmdbStatus('TMDB rejected that key. Check it and try again.', 'error');
+    } else if (err && err.network) {
+      setTmdbStatus('Could not reach TMDB. Check your connection and try again.', 'error');
+    } else {
+      setTmdbStatus(`TMDB check failed (${err?.message || 'unknown error'}).`, 'error');
+    }
+    return;
+  }
+  button.disabled = false;
+  button.textContent = previousLabel;
+  state.tmdbSession += 1;
+  state.tmdbQueue = [];
+  state.tmdbPending.clear();
+  state.tmdbAuthError = false;
+  state.tmdbKey = key;
+  try {
+    if (remember) localStorage.setItem(TMDB_KEY_STORAGE, key);
+    else localStorage.removeItem(TMDB_KEY_STORAGE);
+  } catch {
+    // Private browsing or storage blocked; the key still works for this session.
+  }
+  if (state.layout === 'horizontal') {
+    renderList();
+    setTmdbStatus('Key saved. Loading 16:9 backdrops as cards come into view.', 'ok');
+  } else {
+    setTmdbStatus('Key saved. Switch to Horizontal to load 16:9 backdrops.', 'ok');
+  }
+}
+
+function forgetTmdbKey() {
+  state.tmdbSession += 1;
+  state.tmdbKey = '';
+  state.tmdbCache = {};
+  state.tmdbQueue = [];
+  state.tmdbPending.clear();
+  state.tmdbAuthError = false;
+  $('tmdb-key').value = '';
+  $('tmdb-remember').checked = false;
+  try {
+    localStorage.removeItem(TMDB_KEY_STORAGE);
+    localStorage.removeItem(TMDB_CACHE_STORAGE);
+  } catch {
+    // Ignore storage failures.
+  }
+  if (state.layout === 'horizontal') renderList();
+  setTmdbStatus('TMDB key and backdrop cache cleared from this browser.', 'ok');
+}
+
+function pickBestBackdrop(data) {
+  const list = (Array.isArray(data?.backdrops) ? data.backdrops : [])
+    .filter((b) => b && typeof b.file_path === 'string' && (!b.width || !b.height || b.width > b.height));
+  if (list.length === 0) return null;
+  const langScore = (b) => (b.iso_639_1 == null ? 2 : b.iso_639_1 === 'en' ? 1 : 0);
+  list.sort((a, b) => langScore(b) - langScore(a)
+    || (b.vote_average || 0) - (a.vote_average || 0)
+    || (b.width || 0) - (a.width || 0));
+  return `${TMDB_IMAGE_BASE}${list[0].file_path}`;
+}
+
+function queueTmdbBackdrop(f) {
+  if (!state.tmdbKey || !f?.tmdb || state.tmdbAuthError) return;
+  const key = tmdbRefKey(f.tmdb);
+  if (hasTmdbCache(f.tmdb) || state.tmdbPending.has(key)) return;
+  state.tmdbPending.add(key);
+  state.tmdbQueue.push({ key, ref: f.tmdb, franchiseId: f.id, session: state.tmdbSession });
+  pumpTmdbQueue();
+}
+
+function pumpTmdbQueue() {
+  while (state.tmdbActive < TMDB_MAX_CONCURRENCY && state.tmdbQueue.length > 0) {
+    const job = state.tmdbQueue.shift();
+    if (job.session !== state.tmdbSession) {
+      state.tmdbPending.delete(job.key);
+      continue;
+    }
+    state.tmdbActive += 1;
+    fetchTmdbBackdrop(job)
+      .catch(() => {})
+      .finally(() => {
+        state.tmdbActive -= 1;
+        state.tmdbPending.delete(job.key);
+        pumpTmdbQueue();
+        updateTmdbIdleStatus();
+      });
+  }
+}
+
+async function fetchTmdbBackdrop(job) {
+  let data;
+  try {
+    data = await tmdbRequest(`/${job.ref.type}/${job.ref.id}/images`);
+  } catch (err) {
+    if (job.session !== state.tmdbSession) return;
+    if (err && err.auth) {
+      state.tmdbAuthError = true;
+      setTmdbStatus('TMDB rejected the saved key. Update it or click Forget.', 'error');
+      return;
+    }
+    if (err && err.status === 404) {
+      state.tmdbCache[job.key] = null;
+      saveTmdbCache();
+      return;
+    }
+    if (err && err.status === 429) {
+      setTmdbStatus('TMDB rate limit reached. Try again in a moment.', 'error');
+      return;
+    }
+    setTmdbStatus('Could not load backdrops from TMDB. Check your connection.', 'error');
+    return;
+  }
+  if (job.session !== state.tmdbSession) return;
+  const url = pickBestBackdrop(data);
+  state.tmdbCache[job.key] = url || null;
+  saveTmdbCache();
+  if (url && state.layout === 'horizontal') applyBackdropToCards(job.franchiseId, url);
+}
+
+function applyBackdropToCards(franchiseId, url) {
+  for (const card of document.querySelectorAll(`.card[data-id="${franchiseId}"]`)) {
+    const img = card.querySelector('.card-cover');
+    if (!img) continue;
+    img.classList.remove('missing');
+    if (img.getAttribute('src') !== url) img.src = url;
+  }
+}
+
+function updateTmdbIdleStatus() {
+  if (!state.tmdbKey || state.tmdbAuthError) return;
+  if (state.tmdbActive !== 0 || state.tmdbQueue.length > 0) return;
+  const count = Object.values(state.tmdbCache).filter((v) => typeof v === 'string').length;
+  if (count > 0) {
+    setTmdbStatus(`TMDB key active. ${count} backdrop${count === 1 ? '' : 's'} cached in this browser.`, 'ok');
+  }
+}
+
+function observeTmdbCards() {
+  if (!('IntersectionObserver' in window)) return;
+  if (!tmdbObserver) {
+    tmdbObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        const f = state.byId.get(Number(entry.target.dataset.id));
+        if (f) queueTmdbBackdrop(f);
+      }
+    }, { rootMargin: '400px 0px' });
+  }
+  tmdbObserver.disconnect();
+  if (state.layout !== 'horizontal' || !state.tmdbKey || state.tmdbAuthError) return;
+  for (const card of $('grid').querySelectorAll('.card[data-tmdb-key]')) {
+    tmdbObserver.observe(card);
+  }
+}
+
 function updateSummary() {
   const count = state.selected.size;
   $('selected-count').textContent = String(count);
@@ -637,7 +933,7 @@ function buildLayout() {
     title: f.title,
     shape: 'POSTER',
     hideTitle: false,
-    coverImageUrl: f.cover || '',
+    coverImageUrl: getTmdbBackdrop(f) || f.cover || '',
     coverEmoji: '',
     focusGifUrl: '',
     focusGifEnabled: true,

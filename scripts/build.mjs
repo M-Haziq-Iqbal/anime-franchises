@@ -234,6 +234,7 @@ async function main() {
       genres,
       cover: largePoster(franchise.items[0]?.poster || ''),
       banner: banners[franchise.id] || null,
+      tmdb: franchise.tmdb || null,
       rank: index + 1,
       catalogId: aiometadataId(franchise),
       sourceUrl: catalogUrl(franchise),
