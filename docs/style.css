@@ -144,8 +144,8 @@ main {
 
 .controls {
   display: grid;
-  grid-template-columns: minmax(180px, 2fr) repeat(3, minmax(120px, 1fr));
-  gap: 12px;
+  grid-template-columns: minmax(180px, 2fr) repeat(5, minmax(100px, 1fr));
+  gap: 10px;
   padding: 14px;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -819,6 +819,10 @@ body.dialog-open {
   .search-control {
     grid-column: 1 / -1;
   }
+
+  .control:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 900px) {
@@ -862,8 +866,8 @@ body.dialog-open {
     padding: 12px;
   }
 
-  .control:nth-child(4) {
-    grid-column: auto;
+  .control:last-child {
+    grid-column: 1 / -1;
   }
 
   .grid {

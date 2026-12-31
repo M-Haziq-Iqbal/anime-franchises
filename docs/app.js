@@ -5,6 +5,8 @@ const state = {
   selected: new Set(),
   query: '',
   genre: 'all',
+  titlesFilter: 'any',
+  installmentsFilter: 'any',
   sort: 'popular',
   view: 'all',
   dialogId: null,
@@ -132,6 +134,14 @@ function bindEvents() {
     state.genre = event.target.value;
     renderList();
   });
+  $('titles-filter').addEventListener('change', (event) => {
+    state.titlesFilter = event.target.value;
+    renderList();
+  });
+  $('installments-filter').addEventListener('change', (event) => {
+    state.installmentsFilter = event.target.value;
+    renderList();
+  });
   $('sort').addEventListener('change', (event) => {
     state.sort = event.target.value;
     renderList();
@@ -209,11 +219,15 @@ function resetToPickerHome() {
   state.selected = defaultSelection();
   state.query = '';
   state.genre = 'all';
+  state.titlesFilter = 'any';
+  state.installmentsFilter = 'any';
   state.sort = 'popular';
   state.view = 'all';
 
   $('search').value = '';
   $('genre').value = 'all';
+  $('titles-filter').value = 'any';
+  $('installments-filter').value = 'any';
   $('sort').value = 'popular';
   $('view').value = 'all';
   $('collection-title').value = DEFAULT_TITLE;
@@ -233,6 +247,13 @@ function afterSelectionChange() {
   if (state.dialogId != null) updateDialogToggle();
 }
 
+function matchesCountFilter(value, count) {
+  if (!value || value === 'any') return true;
+  if (value === '1') return count === 1;
+  if (value.endsWith('+')) return count >= Number(value.slice(0, -1));
+  return count === Number(value);
+}
+
 function getFiltered() {
   const q = normalize(state.query.trim());
   const wantedGenre = state.genre;
@@ -240,6 +261,8 @@ function getFiltered() {
 
   const list = state.franchises.filter((f) => {
     if (wantedGenre !== 'all' && !(f.genres || []).includes(wantedGenre)) return false;
+    if (!matchesCountFilter(state.titlesFilter, Number(f.itemCount) || 0)) return false;
+    if (!matchesCountFilter(state.installmentsFilter, Number(f.installmentCount) || Number(f.itemCount) || 0)) return false;
     const isSelected = state.selected.has(f.id);
     if (view === 'selected' && !isSelected) return false;
     if (view === 'unselected' && isSelected) return false;
@@ -253,7 +276,7 @@ function getFiltered() {
   const sorters = {
     popular: (a, b) => a.rank - b.rank,
     title: (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }) || a.rank - b.rank,
-    items: (a, b) => b.itemCount - a.itemCount || a.rank - b.rank,
+    items: (a, b) => (b.installmentCount || 0) - (a.installmentCount || 0) || b.itemCount - a.itemCount || a.rank - b.rank,
     year: (a, b) => (b.year || 0) - (a.year || 0) || a.rank - b.rank,
   };
   return list.sort(sorters[state.sort] || sorters.popular);
