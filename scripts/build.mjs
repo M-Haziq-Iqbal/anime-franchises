@@ -24,6 +24,7 @@ const MANIFEST_ID = 'com.anilist.animefranchises';
 const MANIFEST_ID_SAFE = MANIFEST_ID.replace(/[^a-zA-Z0-9]/g, '_');
 const PAGE_SIZE = 20;
 const NOW = new Date().toISOString();
+const BUILD_TAG = Date.now().toString(36);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -334,9 +335,14 @@ async function main() {
 
   // The picker is the site's main page. Copy its static assets to the root;
   // picker-data.json is already written at the root next to manifest.json.
-  for (const file of ['index.html', 'app.js', 'style.css']) {
-    await fs.copyFile(path.join(PICKER_SRC, file), path.join(SITE, file));
-  }
+  // Appending a build tag to the CSS/JS URLs busts GitHub Pages' cache on every
+  // rebuild so a corrected picker is picked up immediately.
+  await fs.copyFile(path.join(PICKER_SRC, 'app.js'), path.join(SITE, 'app.js'));
+  await fs.copyFile(path.join(PICKER_SRC, 'style.css'), path.join(SITE, 'style.css'));
+  const pickerHtml = (await fs.readFile(path.join(PICKER_SRC, 'index.html'), 'utf8'))
+    .replace('href="style.css"', `href="style.css?v=${BUILD_TAG}"`)
+    .replace('src="app.js"', `src="app.js?v=${BUILD_TAG}"`);
+  await fs.writeFile(path.join(SITE, 'index.html'), pickerHtml);
   await fs.writeFile(path.join(SITE, '.nojekyll'), '');
 
   // Old /picker/ links (including shared #ids=... links) redirect to the root.

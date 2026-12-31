@@ -312,7 +312,7 @@ function buildCard(f) {
   const installmentCount = Number(f.installmentCount) || count;
   const metaParts = [`${count} ${plural(count, 'title', 'titles')}`];
   if (installmentCount !== count) metaParts.push(`${installmentCount} installments`);
-  meta.textContent = `${f.year || '?'} ? ${metaParts.join(' ? ')}`;
+  meta.textContent = `${f.year || '—'} · ${metaParts.join(' · ')}`;
 
   const tags = document.createElement('span');
   tags.className = 'card-tags';
@@ -322,7 +322,7 @@ function buildCard(f) {
 
   const cta = document.createElement('span');
   cta.className = 'card-cta';
-  cta.textContent = 'View installments ?';
+  cta.textContent = 'View installments →';
 
   body.append(title, meta, tags, cta);
   open.append(img, body);
