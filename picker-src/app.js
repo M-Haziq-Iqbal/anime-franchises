@@ -351,7 +351,7 @@ function buildCard(f) {
   const open = document.createElement('button');
   open.type = 'button';
   open.className = 'card-open';
-  open.setAttribute('aria-label', `View titles in ${f.title}`);
+  open.setAttribute('aria-label', `View installments in ${f.title}`);
   open.addEventListener('click', () => openDialog(f.id));
 
   const img = document.createElement('img');
@@ -375,7 +375,7 @@ function buildCard(f) {
   meta.className = 'card-meta';
   const count = Number(f.itemCount) || 0;
   const installmentCount = Number(f.installmentCount) || count;
-  const metaParts = [`${count} ${plural(count, 'title', 'titles')}`];
+  const metaParts = [`${count} ${plural(count, 'entry', 'entries')}`];
   if (installmentCount !== count) metaParts.push(`${installmentCount} installments`);
   meta.textContent = `${f.year || '—'} · ${metaParts.join(' · ')}`;
 
@@ -497,8 +497,8 @@ function openDialog(id) {
 
   $('dialog-title').textContent = f.title;
   const countText = installmentCount === catalogCount
-    ? `${catalogCount} ${plural(catalogCount, 'title', 'titles')}`
-    : `${catalogCount} ${plural(catalogCount, 'catalog title', 'catalog titles')} · ${installmentCount} installments`;
+    ? `${catalogCount} ${plural(catalogCount, 'entry', 'entries')}`
+    : `${catalogCount} catalog ${plural(catalogCount, 'entry', 'entries')} · ${installmentCount} installments`;
   $('dialog-meta').textContent = `${f.year || '—'} · ${countText} · Popularity #${f.rank}`;
   $('dialog-genres').textContent = (f.genres || []).join(' · ') || 'Anime';
 
@@ -524,7 +524,7 @@ function openDialog(id) {
     if (unmappedCount > 0) {
       notes.push(`${unmappedCount} ${plural(unmappedCount, 'has', 'have')} no IMDb mapping`);
     }
-    summary.textContent = `${catalogCount} ${plural(catalogCount, 'title appears', 'titles appear')} as ${plural(catalogCount, 'a separate catalog card', 'separate catalog cards')}. Shown for reference: ${notes.join(' · ')}.`;
+    summary.textContent = `${catalogCount} ${plural(catalogCount, 'entry appears', 'entries appear')} as ${plural(catalogCount, 'a separate card', 'separate cards')}. Shown for reference: ${notes.join(' · ')}.`;
     summary.hidden = false;
   } else {
     summary.textContent = '';
