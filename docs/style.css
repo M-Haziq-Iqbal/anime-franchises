@@ -341,54 +341,15 @@ a:focus-visible,
 }
 
 .grid.is-horizontal {
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-}
-
-.grid.is-horizontal .card-open {
-  position: relative;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
 }
 
 .grid.is-horizontal .card-cover {
   aspect-ratio: 16 / 9;
 }
 
-.grid.is-horizontal .card-cover.is-cover-fallback {
-  object-position: center 22%;
-}
-
-.grid.is-horizontal .card-body {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  gap: 2px;
-  padding: 34px 12px 11px;
-  background: linear-gradient(
-    to top,
-    rgba(5, 8, 18, 0.95) 0%,
-    rgba(5, 8, 18, 0.84) 52%,
-    rgba(5, 8, 18, 0.35) 82%,
-    rgba(5, 8, 18, 0) 100%
-  );
-}
-
 .grid.is-horizontal .card-title {
   min-height: 0;
-  color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
-}
-
-.grid.is-horizontal .card-meta {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.grid.is-horizontal .card-tags {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.grid.is-horizontal .card-cta {
-  color: #c7d2ff;
-  font-weight: 700;
 }
 
 .card {
@@ -971,7 +932,7 @@ body.dialog-open {
   }
 
   .grid.is-horizontal {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   }
 
   .list-bar {
