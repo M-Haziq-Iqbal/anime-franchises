@@ -735,9 +735,10 @@ function openDialog(id) {
   $('dialog-genres').textContent = (f.genres || []).join(' · ') || 'Anime';
 
   const cover = $('dialog-cover');
+  const coverArt = getActivePoster(f) || f.cover || '';
   cover.classList.remove('missing');
-  if (f.cover) {
-    cover.src = f.cover;
+  if (coverArt) {
+    cover.src = coverArt;
     cover.alt = `${f.title} cover`;
   } else {
     cover.removeAttribute('src');
@@ -1157,6 +1158,16 @@ function saveTmdbCache() {
   }
 }
 
+function applyDialogPoster(franchiseId, url) {
+  if (state.dialogId !== franchiseId || !url) return;
+  const cover = $('dialog-cover');
+  if (!cover) return;
+  cover.classList.remove('missing');
+  if (cover.getAttribute('src') !== url) cover.src = url;
+  const f = state.byId.get(franchiseId);
+  if (f) cover.alt = `${f.title} cover`;
+}
+
 function applyTmdbToCards(franchiseId, entry) {
   if (!isTmdbActive()) return;
   for (const card of document.querySelectorAll(`.card[data-id="${franchiseId}"]`)) {
@@ -1167,6 +1178,7 @@ function applyTmdbToCards(franchiseId, entry) {
     img.classList.remove('missing');
     if (img.getAttribute('src') !== url) img.src = url;
   }
+  applyDialogPoster(franchiseId, entry?.poster);
 }
 
 function updateTmdbIdleStatus() {
@@ -1438,6 +1450,7 @@ function applyTvdbToCards(franchiseId, entry) {
     img.classList.remove('missing');
     if (img.getAttribute('src') !== url) img.src = url;
   }
+  applyDialogPoster(franchiseId, entry?.poster);
 }
 
 function updateTvdbIdleStatus() {
