@@ -770,7 +770,9 @@ function needsTmdbFetch(ref) {
   // Older cache entries stored only a backdrop URL string.
   if (typeof value === 'string' || value === null) return true;
   if (typeof value !== 'object') return true;
-  return !Object.prototype.hasOwnProperty.call(value, 'backdrop') || !Object.prototype.hasOwnProperty.call(value, 'poster');
+  return !Object.prototype.hasOwnProperty.call(value, 'backdrop')
+    || !Object.prototype.hasOwnProperty.call(value, 'poster')
+    || !Object.prototype.hasOwnProperty.call(value, 'logo');
 }
 
 function getTmdbBackdrop(f) {
@@ -784,6 +786,12 @@ function getTmdbPoster(f) {
   if (!state.tmdbKey || !state.useTmdbBackdrops || !f?.tmdb) return '';
   const value = state.tmdbCache[tmdbRefKey(f.tmdb)];
   return value && typeof value === 'object' && typeof value.poster === 'string' ? value.poster : '';
+}
+
+function getTmdbLogo(f) {
+  if (!state.tmdbKey || !state.useTmdbBackdrops || !f?.tmdb) return '';
+  const value = state.tmdbCache[tmdbRefKey(f.tmdb)];
+  return value && typeof value === 'object' && typeof value.logo === 'string' ? value.logo : '';
 }
 
 function isTmdbJwt(key) {
@@ -833,7 +841,7 @@ function initTmdb() {
     $('tmdb-remember').checked = true;
     $('tmdb-panel').open = true;
     const count = Object.values(cached).filter((v) => typeof v === 'string'
-      || (v && typeof v === 'object' && (v.backdrop || v.poster))).length;
+      || (v && typeof v === 'object' && (v.backdrop || v.poster || v.logo))).length;
     if (state.useTmdbBackdrops) {
       setTmdbStatus(`Saved key loaded from this browser${count ? ` (artwork for ${count} title${count === 1 ? '' : 's'} cached)` : ''}.`, 'ok');
     } else {
@@ -954,6 +962,20 @@ function pickBestTmdbImage(list, base) {
   return `${base}${items[0].file_path}`;
 }
 
+function pickBestTmdbLogo(list) {
+  const items = (Array.isArray(list) ? list : []).filter((b) => b && typeof b.file_path === 'string');
+  if (items.length === 0) return null;
+  const langScore = (b) => (b.iso_639_1 == null ? 2 : b.iso_639_1 === 'en' ? 1 : 0);
+  const isSvg = (b) => /\.svg$/i.test(b.file_path) ? 1 : 0;
+  items.sort((a, b) => isSvg(a) - isSvg(b)
+    || langScore(b) - langScore(a)
+    || (b.vote_average || 0) - (a.vote_average || 0)
+    || (b.width || 0) - (a.width || 0));
+  const chosen = items[0];
+  // PNGs work in every client; SVG logos only render in clients that support them.
+  return `${isSvg(chosen) ? 'https://image.tmdb.org/t/p/original' : 'https://image.tmdb.org/t/p/w500'}${chosen.file_path}`;
+}
+
 function queueTmdbBackdrop(f) {
   if (!state.tmdbKey || !state.useTmdbBackdrops || !f?.tmdb || state.tmdbAuthError) return;
   const key = tmdbRefKey(f.tmdb);
@@ -994,7 +1016,7 @@ async function fetchTmdbBackdrop(job) {
       return;
     }
     if (err && err.status === 404) {
-      state.tmdbCache[job.key] = { backdrop: null, poster: null };
+      state.tmdbCache[job.key] = { backdrop: null, poster: null, logo: null };
       saveTmdbCache();
       return;
     }
@@ -1009,6 +1031,7 @@ async function fetchTmdbBackdrop(job) {
   const entry = {
     backdrop: pickBestTmdbImage(data?.backdrops, TMDB_IMAGE_BASE),
     poster: pickBestTmdbImage(data?.posters, TMDB_POSTER_BASE),
+    logo: pickBestTmdbLogo(data?.logos),
   };
   state.tmdbCache[job.key] = entry;
   saveTmdbCache();
@@ -1030,7 +1053,7 @@ function updateTmdbIdleStatus() {
   if (!state.tmdbKey || !state.useTmdbBackdrops || state.tmdbAuthError) return;
   if (state.tmdbActive !== 0 || state.tmdbQueue.length > 0) return;
   const count = Object.values(state.tmdbCache).filter((v) => typeof v === 'string'
-    || (v && typeof v === 'object' && (v.backdrop || v.poster))).length;
+    || (v && typeof v === 'object' && (v.backdrop || v.poster || v.logo))).length;
   if (count > 0) {
     setTmdbStatus(`TMDB key active. Artwork cached for ${count} title${count === 1 ? '' : 's'} in this browser.`, 'ok');
   }
@@ -1103,7 +1126,7 @@ function buildLayout() {
     focusGifEnabled: true,
     heroBackdropUrl: '',
     heroVideoUrl: '',
-    titleLogoUrl: '',
+    titleLogoUrl: getTmdbLogo(f) || '',
     sources: [
       {
         catalogId: f.catalogId,
