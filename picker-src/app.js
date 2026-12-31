@@ -867,6 +867,18 @@ function getActiveLogo(f) {
   return '';
 }
 
+function getActiveHeroBackdrop(f) {
+  if (isTmdbActive()) {
+    const url = getTmdbBackdrop(f);
+    if (url) return url.replace('/t/p/w780/', '/t/p/w1280/');
+  }
+  if (isTvdbActive()) {
+    const url = getTvdbArtwork(f, 'backdrop');
+    if (url) return url;
+  }
+  return f.banner || '';
+}
+
 function isTmdbJwt(key) {
   return String(key).startsWith('eyJ');
 }
@@ -1529,7 +1541,7 @@ function buildLayout() {
     coverEmoji: '',
     focusGifUrl: '',
     focusGifEnabled: true,
-    heroBackdropUrl: '',
+    heroBackdropUrl: getActiveHeroBackdrop(f) || '',
     heroVideoUrl: '',
     titleLogoUrl: getActiveLogo(f) || '',
     sources: [
