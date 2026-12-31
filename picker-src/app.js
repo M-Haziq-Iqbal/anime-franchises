@@ -276,6 +276,7 @@ function getFiltered() {
   const sorters = {
     popular: (a, b) => a.rank - b.rank,
     title: (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }) || a.rank - b.rank,
+    entries: (a, b) => (b.itemCount || 0) - (a.itemCount || 0) || (b.installmentCount || 0) - (a.installmentCount || 0) || a.rank - b.rank,
     items: (a, b) => (b.installmentCount || 0) - (a.installmentCount || 0) || b.itemCount - a.itemCount || a.rank - b.rank,
     year: (a, b) => (b.year || 0) - (a.year || 0) || a.rank - b.rank,
   };

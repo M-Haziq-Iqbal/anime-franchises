@@ -28,7 +28,7 @@ LiveChart's franchise list is the closest match to this idea, but its pages are 
 
 Open https://m-haziq-iqbal.github.io/anime-franchises/ to build a custom collection without editing files:
 
-1. The page starts with the top 100 franchises ticked. Search, filter by genre, **catalog entries** (`1 only`, `2+`, `3+`, `5+`, `10+`), or **installments** (`3+`, `5+`, `10+`, `20+`, `50+`), sort, or use the presets (**Top 100**, **Top 250**, **Select shown**, **Clear all**).
+1. The page starts with the top 100 franchises ticked. Search, filter by genre, **catalog entries** (`1 only`, `2+`, `3+`, `5+`, `10+`), or **installments** (`3+`, `5+`, `10+`, `20+`, `50+`), sort by popularity, title, **most entries**, most installments, or newest, or use the presets (**Top 100**, **Top 250**, **Select shown**, **Clear all**).
 2. Toggle individual franchises with the checkbox on each card, or click a card to open its **installments dialog** and see every AniList installment (title, year, format, IMDb/AniList link). The dialog also has an Add/Remove button. Installments that share an IMDb series with another entry or have no IMDb mapping are shown for reference, clearly labelled as not separate catalog cards.
 3. Optionally change the collection title.
 4. Click **Download collection JSON** (or **Copy JSON**).
